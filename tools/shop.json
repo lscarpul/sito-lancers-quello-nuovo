@@ -1,0 +1,57 @@
+{
+  "email": "lancers.campo@gmail.com",
+  "consegna": "Ritiro al Lancers Field (Porto di Mezzo, Lastra a Signa) con pagamento alla consegna",
+  "categorie_squadra": ["Serie B", "Amatori", "Under 18", "Under 15", "Under 12", "Minibaseball", "Staff / allenatori", "Genitore / tifoso", "Altro"],
+  "taglie": {
+    "abbigliamento": {
+      "taglie": ["8 anni", "10 anni", "12 anni", "S", "M", "L", "XL", "XXL"],
+      "nota": "Misure in arrivo: se hai dubbi sulla taglia chiedi al campo prima di ordinare."
+    },
+    "felpa": {
+      "taglie": ["8 anni", "10 anni", "12 anni", "S", "M", "L", "XL", "XXL"],
+      "colonne": ["Taglia", "A · Larghezza (cm)", "B · Lunghezza (cm)"],
+      "righe": [["8 anni", 42, 66], ["10 anni", 44, 68], ["12 anni", 46, 70], ["S", 50, 74], ["M", 52, 76], ["L", 54, 78], ["XL", 56, 80], ["XXL", 58, 82]],
+      "nota": "Misure prese a capo disteso: A da ascella ad ascella, B dalla spalla al fondo."
+    },
+    "calze": {
+      "taglie": ["Kid", "Junior", "Man"],
+      "colonne": ["Taglia", "Numero di scarpa"],
+      "righe": [["Kid", "35 – 38"], ["Junior", "39 – 41"], ["Man", "42 – 45"]]
+    },
+    "borsone": {
+      "taglie": ["Unica"],
+      "colonne": ["Taglia", "Capienza"],
+      "righe": [["Unica", "70 litri"]]
+    },
+    "unica": {"taglie": ["Unica"]}
+  },
+  "prodotti": [
+    {"id": "t-shirt-training", "nome": "T-shirt Training", "cat": "Abbigliamento", "prezzo": 10, "img": "p-07.jpg", "taglie": "abbigliamento", "desc": "La maglia da allenamento blu navy con la scritta Lancers Lastra a Signa Baseball."},
+    {"id": "t-shirt-officials", "nome": "T-shirt Officials", "cat": "Abbigliamento", "prezzo": 10, "img": "p-01.jpg", "taglie": "abbigliamento", "desc": "T-shirt in cotone con lo stemma Lancers Baseball Club sul petto."},
+    {"id": "felpa-rappresentanza", "nome": "Felpa di rappresentanza", "cat": "Abbigliamento", "prezzo": 20, "img": "p-03.jpg", "taglie": "felpa", "desc": "Felpa con cappuccio 50% cotone e 50% poliestere, con lo stemma Lancers sul petto."},
+    {"id": "felpa-training", "nome": "Sweatshirt Training", "cat": "Abbigliamento", "prezzo": 20, "img": "p-19.jpg", "taglie": "abbigliamento", "desc": "Felpa girocollo blu con fascia bianca e scritta Lancers."},
+    {"id": "softshell", "nome": "Softshell Officials", "cat": "Abbigliamento", "prezzo": 40, "img": "p-06.jpg", "taglie": "abbigliamento", "desc": "Giacca softshell con cappuccio, zip intera e la L dei Lancers ricamata."},
+    {"id": "college-jacket", "nome": "College Jacket", "cat": "Abbigliamento", "prezzo": 35, "img": "p-14.jpg", "taglie": "abbigliamento", "desc": "Giubbotto stile college blu con maniche bianche e L rossa."},
+    {"id": "windbreaker", "nome": "Antivento", "cat": "Abbigliamento", "prezzo": 20, "img": "p-11.jpg", "taglie": "abbigliamento", "desc": "Windbreaker blu con scollo a V, per allenarsi col freddo e il vento."},
+    {"id": "batting-cage", "nome": "Batting Cage", "cat": "Abbigliamento", "prezzo": 35, "img": "p-18.jpg", "taglie": "abbigliamento", "desc": "Felpa a maniche corte con cappuccio per la gabbia di battuta e il riscaldamento."},
+    {"id": "pants-officials", "nome": "Pants Officials", "cat": "Abbigliamento", "prezzo": 20, "img": "p-04.jpg", "taglie": "abbigliamento", "desc": "Pantaloni della tuta grigi con la L dei Lancers."},
+    {"id": "short-officials", "nome": "Short Officials", "cat": "Abbigliamento", "prezzo": 15, "img": "p-02.jpg", "taglie": "abbigliamento", "desc": "Pantaloncini in felpa grigi con la L dei Lancers."},
+    {"id": "short-training", "nome": "Short Training", "cat": "Abbigliamento", "prezzo": 15, "img": "p-08.jpg", "taglie": "abbigliamento", "desc": "Pantaloncini blu da allenamento con la scritta Lancers."},
+    {"id": "calzettoni", "nome": "Calzettoni", "cat": "Abbigliamento", "prezzo": 5, "img": "p-13.jpg", "taglie": "calze", "desc": "Calzettoni blu in spugna."},
+    {"id": "game-cap", "nome": "Game Cap", "cat": "Accessori", "prezzo": 12, "img": "p-09.jpg", "taglie": "unica", "desc": "Il cappellino da gara con la L bianca."},
+    {"id": "game-cap-u12", "nome": "Game Cap U12", "cat": "Accessori", "prezzo": 10, "img": "p-10.jpg", "taglie": "unica", "desc": "Il cappellino da gara per i più piccoli."},
+    {"id": "cuffia", "nome": "Cuffia invernale", "cat": "Accessori", "prezzo": 10, "img": "p-05.jpg", "taglie": "unica", "desc": "Cuffia blu con il logo Lancers."},
+    {"id": "scaldacollo", "nome": "Scaldacollo", "cat": "Accessori", "prezzo": 5, "img": "p-12.jpg", "taglie": "unica", "desc": "Scaldacollo in pile con il logo Lancers."},
+    {"id": "borsone", "nome": "Borsone", "cat": "Accessori", "prezzo": 30, "img": "p-17.jpg", "taglie": "borsone", "desc": "Borsone con fondo rigido, 70 litri: c'è posto per tutta l'attrezzatura."},
+    {"id": "zaino", "nome": "Zaino", "cat": "Accessori", "prezzo": 15, "img": "p-16.jpg", "taglie": "unica", "desc": "Zaino blu con la L dei Lancers."},
+    {"id": "sacca-guanto", "nome": "Sacca porta guanto", "cat": "Accessori", "prezzo": 5, "img": "p-15.jpg", "taglie": "unica", "desc": "Sacca con coulisse per il guanto, bianca con il logo Lancers."}
+  ],
+  "look": [
+    {"id": "allenamento", "nome": "Kit allenamento", "kicker": "In campo", "img": "look-allenamento.jpg", "w": 1073, "h": 1600,
+     "punti": [["game-cap", 50, 9], ["t-shirt-training", 50, 33], ["short-training", 42, 60]]},
+    {"id": "antivento", "nome": "Kit antivento", "kicker": "Quando tira vento", "img": "look-antivento.jpg", "w": 1073, "h": 1600,
+     "punti": [["scaldacollo", 50, 19], ["windbreaker", 40, 38], ["short-training", 58, 59], ["calzettoni", 44, 78]]},
+    {"id": "invernale", "nome": "Kit invernale e trasferta", "kicker": "Fuori dal campo", "img": "look-invernale.jpg", "w": 1400, "h": 1223,
+     "punti": [["cuffia", 27, 7], ["softshell", 28, 33], ["pants-officials", 35, 70], ["zaino", 45, 58]]}
+  ]
+}

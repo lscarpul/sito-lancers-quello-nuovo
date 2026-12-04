@@ -1677,9 +1677,109 @@ def build_404():
     open(os.path.join(ROOT, '404.html'), 'w').write(s)
 
 
+# ---------------------------------------------------------------- team store
+SHOP = json.load(open(os.path.join(ROOT, 'tools', 'shop.json')))
+SHOP_P = {x['id']: x for x in SHOP['prodotti']}
+SHOP_VER = hashlib.md5(open(_D + "js/shop.js", "rb").read()).hexdigest()[:8]
+
+
+def euro(v):
+    return ('%.2f €' % v).replace('.', ',')
+
+
+def shop_tail(root):
+    return ('<button class="cart-fab" type="button" data-cart-open aria-label="Apri il carrello">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>'
+            '<span class="cart-n" data-cart-count>0</span></button>'
+            '<div class="cart" data-cart hidden data-email="%s" data-cats="%s" data-shop="%s"></div>'
+            '<script src="%sjs/shop.js?v=%s" defer></script>') % (
+        e(SHOP['email']), e('|'.join(SHOP['categorie_squadra'])), link(root, 'shop/'), root, SHOP_VER)
+
+
+def shop_card(root, x):
+    return ('<a class="sp-card reveal" href="%s" data-cat="%s"><span class="sp-im"><img src="%simages/shop/%s" alt="%s" loading="lazy" width="900" height="900"></span>'
+            '<span class="sp-b"><span class="sp-k">%s</span><b>%s</b><span class="sp-pr">%s</span></span></a>') % (
+        link(root, 'shop/' + x['id'] + '/'), x['cat'].lower(), root, x['img'], e(x['nome']), e(x['cat']), e(x['nome']), euro(x['prezzo']))
+
+
+def look_html(root, lk, i):
+    pts, lis = [], []
+    for pid, lx, ly in lk['punti']:
+        x = SHOP_P[pid]
+        side = ' l' if lx > 55 else ''
+        pts.append('<a class="hs%s" href="%s" style="left:%s%%;top:%s%%" aria-label="%s, %s"><i aria-hidden="true">+</i><span class="hs-t" aria-hidden="true"><b>%s</b>%s<em>→</em></span></a>'
+                   % (side, link(root, 'shop/' + pid + '/'), lx, ly, e(x['nome']), euro(x['prezzo']), e(x['nome']), euro(x['prezzo'])))
+        lis.append('<a href="%s"><img src="%simages/shop/%s" alt="" loading="lazy"><span><b>%s</b>%s</span><em>→</em></a>'
+                   % (link(root, 'shop/' + pid + '/'), root, x['img'], e(x['nome']), euro(x['prezzo'])))
+    return ('<article class="look reveal%s" id="look-%s"><div class="look-ph"><img src="%simages/shop/%s" alt="%s" loading="lazy" width="%d" height="%d">%s</div>'
+            '<div class="look-tx"><span class="pk">%s</span><h3>%s</h3><p>Tocca il + sulla foto o scegli qui sotto.</p><div class="look-list">%s</div></div></article>') % (
+        ' rev' if i % 2 else '', lk['id'], root, lk['img'], e(lk['nome']), lk['w'], lk['h'], ''.join(pts), e(lk['kicker']), e(lk['nome']), ''.join(lis))
+
+
+def build_shop():
+    path = 'shop/'
+    PAGES['shop/']['title'] = 'Team Store'
+    root = '../'
+    looks = ''.join(look_html(root, lk, i) for i, lk in enumerate(SHOP['look']))
+    cards = ''.join(shop_card(root, x) for x in SHOP['prodotti'])
+    body = band(root, path, 'Team Store', 'Tifa Lancers, vesti Lancers') + '''
+<section class="sp-how-s"><div class="wrap"><ol class="sp-how reveal">
+<li><b>1</b><span><strong>Scegli</strong>prodotti e taglie, anche dai look qui sotto</span></li>
+<li><b>2</b><span><strong>Prenota</strong>con nome, squadra e cellulare: nessun pagamento online</span></li>
+<li><b>3</b><span><strong>Ritira e paga</strong>al Lancers Field quando il materiale è pronto</span></li></ol></div></section>
+<section class="sp-looks"><div class="wrap"><div class="sh reveal"><h2>I nostri look</h2></div>%s</div></section>
+<section class="alt" id="catalogo"><div class="wrap"><div class="sh reveal"><h2>Tutti i prodotti</h2>
+<div class="sp-filter" role="group" aria-label="Filtra i prodotti"><button type="button" class="on" data-f="">Tutti</button><button type="button" data-f="abbigliamento">Abbigliamento</button><button type="button" data-f="accessori">Accessori</button></div></div>
+<div class="sp-grid">%s</div></div></section>''' % (looks, cards) + shop_tail(root)
+    shell(path, 'Team Store', body, desc='Il team store dei Lancers: felpe, t-shirt, cappellini e borse. Prenoti online e paghi al ritiro al campo.', cls='page shop')
+    for x in SHOP['prodotti']:
+        build_prodotto(x)
+
+
+def build_prodotto(x):
+    path = 'shop/' + x['id'] + '/'
+    root = '../../'
+    t = SHOP['taglie'][x['taglie']]
+    sizes = t['taglie']
+    one = len(sizes) == 1
+    btns = ''.join('<label class="sz"><input type="radio" name="taglia" value="%s"%s required><span>%s</span></label>'
+                   % (e(s), ' checked' if one else '', e(s)) for s in sizes)
+    guide = ''
+    if t.get('righe'):
+        guide = '<div class="sz-guide"><h3>Guida alle taglie</h3><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>%s</div>' % (
+            ''.join('<th>%s</th>' % e(c) for c in t['colonne']),
+            ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % e(str(c)) for c in r) for r in t['righe']),
+            '<p class="sz-note">%s</p>' % e(t['nota']) if t.get('nota') else '')
+    elif t.get('nota'):
+        guide = '<div class="sz-guide"><h3>Guida alle taglie</h3><p class="sz-note">%s</p></div>' % e(t['nota'])
+    looks = [lk for lk in SHOP['look'] if any(p[0] == x['id'] for p in lk['punti'])]
+    inlook = ''.join('<a class="pd-look" href="%s#look-%s"><img src="%simages/shop/%s" alt="" loading="lazy"><span>Lo vedi nel <b>%s</b> →</span></a>'
+                     % (link(root, 'shop/'), lk['id'], root, lk['img'], e(lk['nome'])) for lk in looks)
+    altri = [y for y in SHOP['prodotti'] if y['cat'] == x['cat'] and y['id'] != x['id']][:4]
+    body = band(root, path, x['nome'], x['cat']) + '''<section class="body"><div class="wrap"><div class="pd reveal">
+<div class="pd-im"><img src="%(r)simages/shop/%(img)s" alt="%(nome)s" width="900" height="900"></div>
+<form class="pd-buy" novalidate data-add data-id="%(id)s" data-nome="%(nome)s" data-prezzo="%(pr)s" data-img="images/shop/%(img)s" data-url="shop/%(id)s/index.html">
+<p class="pd-pr">%(euro)s <span>da pagare al ritiro</span></p>
+<p class="pd-d">%(desc)s</p>
+<fieldset class="szs"><legend>Taglia%(scegli)s</legend><div>%(btns)s</div></fieldset>
+<div class="pd-row"><div class="qty"><span>Quantità</span><div><button type="button" data-q="-1" aria-label="Uno in meno">−</button><input name="qta" type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="Quantità"><button type="button" data-q="1" aria-label="Uno in più">+</button></div></div>
+<button class="btn r" type="submit">Aggiungi al carrello</button></div>
+<p class="pd-ok" role="status" aria-live="polite"></p>
+%(guide)s%(inlook)s
+<p class="pd-info">Nessun pagamento online: ci arriva l’ordine, prepariamo il materiale e lo ritiri al Lancers Field pagando alla consegna.</p>
+</form></div></div></section>
+<section class="alt"><div class="wrap"><div class="sh reveal"><h2>Potrebbe piacerti</h2><a class="more" href="%(shop)s#catalogo">Tutti i prodotti →</a></div><div class="sp-grid">%(altri)s</div></div></section>''' % dict(
+        r=root, img=x['img'], nome=e(x['nome']), id=x['id'], pr=x['prezzo'], euro=euro(x['prezzo']), desc=e(x['desc']),
+        scegli='' if one else ' <span>scegline una</span>', btns=btns, guide=guide, inlook=inlook, shop=link(root, 'shop/'),
+        altri=''.join(shop_card(root, y) for y in altri)) + shop_tail(root)
+    shell(path, x['nome'] + ' · Team Store', body, desc='%s Lancers. %s Prenota online, paghi al ritiro al campo.' % (x['nome'], x['desc']), cls='page shop')
+
+
 build_404()
 for p in D['pages']:
-    build_page(p)
+    if p['path'] != 'shop/':
+        build_page(p)
+build_shop()
 for i, p in enumerate(POSTS):
     build_post(i, p)
 build_stagioni()

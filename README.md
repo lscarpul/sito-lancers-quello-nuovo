@@ -31,3 +31,10 @@ La prossima partita e il conto alla rovescia compaiono in homepage quando c'è u
 ## Stagioni giovanili
 
 `python3 tools/aggiorna_giovanili.py` legge dal sito FIBS classifica, partite e (quando c'è) rosa delle squadre Under 12, Under 15 e Under 18 e le salva in `tools/giovanili.json`; `tools/build.py` genera le schede in `giovanili/stagioni/<categoria>-<anno>/`. Senza argomenti aggiorna solo l'anno in corso e cerca da solo se i Lancers sono iscritti; `--tutte` riscarica tutto. Per i ragazzi non vengono mostrati l'anno di nascita né collegamenti a schede personali.
+
+## Team Store
+
+Lo shop (`shop/`) è un finto e-commerce: il carrello resta nel browser e la prenotazione arriva per email, senza pagamento online (si paga al ritiro al campo).
+Prodotti, prezzi, taglie, tabelle misure, look e posizione dei "+" sulle foto stanno in `tools/shop.json`; dopo una modifica lanciare `python3 tools/build.py`.
+Le foto prodotto sono in `images/shop/p-*.jpg`, le foto dei look in `images/shop/look-*.jpg` (i "+" sono in percentuale di larghezza/altezza della foto).
+L'invio usa FormSubmit (`https://formsubmit.co/ajax/<email>`, logica in `js/shop.js`): al primo ordine FormSubmit manda all'indirizzo in `shop.json` una mail di attivazione da confermare. Se l'invio non riesce, il cliente può mandare l'ordine con la propria email (mailto già compilato).
