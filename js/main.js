@@ -392,4 +392,36 @@
     show(h ? +h[1] - 1 : 0, false);
   });
 
+
+  // tabelle statistiche ordinabili (clic sull'intestazione)
+  $$('table[data-sort]').forEach(function (t) {
+    var ths = $$('thead th', t), body = t.tBodies[0];
+    var basso = t.closest('[data-tabp=pitching]') ? /^(ERA|WHIP|P|H|R|ER|BB)$/ : /^E$/;
+    var val = function (td) {
+      var x = td.textContent.trim().replace(',', '.');
+      var n = parseFloat(x.charAt(0) === '.' ? '0' + x : x);
+      return isNaN(n) ? null : n;
+    };
+    ths.forEach(function (th, i) {
+      th.setAttribute('tabindex', '0');
+      var go = function () {
+        var cur = th.getAttribute('aria-sort');
+        var asc = cur ? cur === 'descending' : (i === 0 || basso.test(th.textContent.trim()));
+        ths.forEach(function (x) { x.removeAttribute('aria-sort'); });
+        th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+        var rows = Array.prototype.slice.call(body.rows);
+        rows.sort(function (a, b) {
+          if (i === 0) return a.cells[0].textContent.localeCompare(b.cells[0].textContent, 'it') * (asc ? 1 : -1);
+          var x = val(a.cells[i]), y = val(b.cells[i]);
+          if (x === null) return 1;
+          if (y === null) return -1;
+          return asc ? x - y : y - x;
+        });
+        rows.forEach(function (r) { body.appendChild(r); });
+      };
+      th.addEventListener('click', go);
+      th.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+    });
+  });
+
 })();

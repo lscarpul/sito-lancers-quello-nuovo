@@ -1088,3 +1088,14 @@ body.cart-on{overflow:hidden}
 @media(max-width:860px){.look,.pd{grid-template-columns:1fr}.look.rev .look-ph{order:0}.pd-im{position:static}.sp-how{grid-template-columns:1fr}}
 @media(max-width:560px){.sp-grid{grid-template-columns:1fr 1fr;gap:12px}.sp-b b{font-size:20px}.hs i{width:32px;height:32px;font-size:20px}.hs-t{display:none}.look-tx h3{font-size:40px}.pd-pr{font-size:40px}.cart-fab{right:16px;bottom:16px}.shop .sh{flex-wrap:wrap}}
 .shop .band .kick{margin-top:18px}
+/* statistiche per stagione */
+.st-lead{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;max-width:1000px;margin:14px auto 40px}
+.stl{position:relative;display:flex;flex-direction:column;padding:16px 18px;border-radius:10px;background:var(--sf);border:1px solid rgba(255,255,255,.08);border-left:4px solid var(--red)}
+.stl .k{font-family:BC,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:#ff8a90}
+.stl b{font-family:BC,sans-serif;font-style:italic;font-weight:800;font-size:40px;line-height:1;color:#fff;margin:6px 0 4px}
+.stl .p,.stl .p a{color:#fff;font-weight:600;font-size:15px}
+.stl small{font-size:12px;color:var(--mute);margin-top:2px}
+table[data-sort] th{cursor:pointer;user-select:none}
+table[data-sort] th[aria-sort]::after{content:" ▾";font-size:12px}
+table[data-sort] th[aria-sort=ascending]::after{content:" ▴"}
+@media(max-width:560px){.st-lead{grid-template-columns:1fr 1fr;gap:10px}.stl b{font-size:32px}}

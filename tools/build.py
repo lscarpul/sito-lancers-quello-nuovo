@@ -372,6 +372,8 @@ def build_page(p):
     content = pagina_speciale(path, content, root)
     content = spezza_a_capo(content, path)
     content = griglia_pulsanti(content)
+    if path == 'squadre-senior/serie-a2/':
+        content = re.sub(r'<div class="yb-grid">.*?</div>', lambda m: stats_grid(root), content, count=1, flags=re.S)
     content = ritocchi_extra(path, content, root)
     if path in ('giovanili/', 'squadre-senior/', 'giovanili/calendario-u12-2020/', 'giovanili/calendario-u15-2020/', 'ballpark/',
                 'ballpark/open-field-diamanti-inclusivi/', 'squadre-senior/amatoriale/', 'baseball-2/al-cinema/'):
@@ -1320,6 +1322,9 @@ def sea_out(st, root, y, lead, cols_all, ragazzi=False, rosa_club=''):
                 ['<th>Giocatore</th>'] + ['<th class="n"><abbr title="%s">%s</abbr></th>' % (e(d), e(c)) for c, d in cols], rows),
                 ' · '.join('<b>%s</b> %s' % (e(c), e(d)) for c, d in cols)))
         out.append('</div>')
+        if not ragazzi:
+            out.append('<p class="has-text-align-center"><a class="btn o" href="%s">Pagina completa delle statistiche %s</a></p>' % (
+                link(root, 'squadre-senior/statistiche/%s/' % y), y))
 
     # partite
     if st['partite']:
@@ -1456,6 +1461,169 @@ def build_stagioni():
     anni = sorted(SEAS['stagioni'])
     for i, y in enumerate(anni):
         build_stagione(y, anni[i - 1] if i else None, anni[i + 1] if i + 1 < len(anni) else None)
+
+
+# ---------------------------------------------------------------- statistiche per stagione
+STX = 'squadre-senior/statistiche/'
+VECCHI_STATS = {  # le pagine statistiche FIBS degli anni 2016-2019 (cnc.fibs.it) non esistono piu'
+    '2016': 'Serie B', '2017': 'Serie B', '2018': 'Serie B', '2019': 'Serie B'}
+
+
+def _ip(s):
+    """'43.2' (inning e terzi) -> 43.666"""
+    a, _, b = str(s).partition('.')
+    try:
+        return int(a or 0) + int(b or 0) / 3
+    except ValueError:
+        return 0
+
+
+def _ipfmt(x):
+    t = round(x * 3)
+    return '%d.%d' % (t // 3, t % 3)
+
+
+def _num(x):
+    try:
+        return float(str(x).replace(',', '.'))
+    except ValueError:
+        return None
+
+
+def _avg(x):
+    return ('%.3f' % x).lstrip('0') if x < 1 else '%.3f' % x
+
+
+def stats_anni():
+    return sorted(SEAS['stagioni'], reverse=True)
+
+
+def stats_grid(root):
+    """Griglia dei pulsanti 'Statistiche' (uno per stagione), tutti verso le pagine del sito."""
+    cards = []
+    for y in stats_anni():
+        st = SEAS['stagioni'][y]
+        cards.append('<a class="yb" href="%s"><b>%s</b><span>Statistiche %s</span><i aria-hidden="true">→</i></a>' % (
+            link(root, '%s%s/' % (STX, y)), y, e(st['campionato'])))
+    return '<div class="yb-grid">%s</div>' % ''.join(cards)
+
+
+def _leader(rows, idx, key, minimo=None, basso=False, fmt=str):
+    cand = [r for r in rows if _num(r['v'][idx]) is not None and (minimo is None or minimo(r))]
+    if not cand:
+        return None
+    cand.sort(key=lambda r: _num(r['v'][idx]), reverse=not basso)
+    top = cand[0]
+    if not basso and _num(top['v'][idx]) == 0:
+        return None
+    return top, fmt(top['v'][idx])
+
+
+def stats_page(y, prima, dopo):
+    st = SEAS['stagioni'][y]
+    path = '%s%s/' % (STX, y)
+    root = '../' * path.count('/')
+    cols_all = SEAS['colonne']
+    S = st.get('statistiche') or {}
+    fatte = [g for g in st['partite'] if 'puntiCasa' in g]
+    v = sum(1 for g in fatte if (g['puntiCasa'] > g['puntiOspiti']) == noi(g['casa']))
+    pos = next((r['pos'] for c in st['classifiche'][:1] for r in c['righe'] if r['noi']), '')
+    out = []
+    bat, pit, fld = S.get('batting') or [], S.get('pitching') or [], S.get('fielding') or []
+    box = [(pos + 'º' if pos else '', 'posto nel girone'), ('%d–%d' % (v, len(fatte) - v) if fatte else '', 'vinte–perse')]
+    tot_b = tot_p = None
+    if bat:
+        sb = lambda i: sum(int(_num(r['v'][i]) or 0) for r in bat)
+        ab, h, d2, d3, hr = sb(1), sb(3), sb(4), sb(5), sb(6)
+        tb = h + d2 + 2 * d3 + 3 * hr
+        tot_b = [len(fatte) or '', ab, sb(2), h, d2, d3, hr, sb(7), sb(8), sb(9), sb(10),
+                 _avg(h / ab) if ab else '–', '–', _avg(tb / ab) if ab else '–', '–']
+        box += [(tot_b[11], 'media battuta di squadra'), (hr, 'fuoricampo'), (sb(10), 'basi rubate')]
+    if pit:
+        ip = sum(_ip(r['v'][6]) for r in pit)
+        sp = lambda i: sum(int(_num(r['v'][i]) or 0) for r in pit)
+        er = sp(9)
+        tot_p = [sp(0), sp(1), '%.2f' % (er * 9 / ip) if ip else '–', len(fatte) or '', '', sp(5), _ipfmt(ip),
+                 sp(7), sp(8), er, sp(10), sp(11), '%.2f' % ((sp(7) + sp(10)) / ip) if ip else '–']
+        box += [(tot_p[2], 'media PGL di squadra'), (sp(11), 'strikeout dei lanciatori')]
+    out.append('<div class="season-h">%s</div>' % ''.join(
+        '<div><b>%s</b><span>%s</span></div>' % (e(str(a)), b) for a, b in box if a != ''))
+
+    if S:
+        # i migliori
+        lead = []
+        if bat:
+            mab = max(int(_num(r['v'][1]) or 0) for r in bat)
+            soglia = max(10, round(mab * 0.4))
+            q = lambda r: (_num(r['v'][1]) or 0) >= soglia
+            for idx, lab, mn in ((11, 'Media battuta', q), (13, 'Media bombardieri', q), (3, 'Valide', None),
+                                 (6, 'Fuoricampo', None), (7, 'Punti battuti a casa', None), (10, 'Basi rubate', None)):
+                x = _leader(bat, idx, lab, mn)
+                if x:
+                    lead.append((lab, x[0]['nome'], x[1], 'minimo %d turni' % soglia if mn else ''))
+        if pit:
+            mip = max(_ip(r['v'][6]) for r in pit)
+            sog = max(5, round(mip * 0.4))
+            for idx, lab, mn, basso in ((2, 'Media PGL', lambda r: _ip(r['v'][6]) >= sog, True), (11, 'Strikeout', None, False),
+                                        (0, 'Vittorie', None, False), (6, 'Inning lanciati', None, False)):
+                x = _leader(pit, idx, lab, mn, basso)
+                if x:
+                    lead.append((lab, x[0]['nome'], x[1], 'minimo %d inning' % sog if mn else ''))
+        if lead:
+            out.append('<h2 class="has-text-align-center">I migliori del %s</h2><div class="st-lead">%s</div>' % (y, ''.join(
+                '<div class="stl"><span class="k">%s</span><b>%s</b><span class="p">%s</span>%s</div>' % (
+                    e(lab), e(str(val)), giocatore_link(root, nome), '<small>%s</small>' % e(nota) if nota else '')
+                for lab, nome, val, nota in lead)))
+
+        tipi = [(k, l) for k, l in (('batting', 'Battuta'), ('pitching', 'Lancio'), ('fielding', 'Difesa')) if S.get(k)]
+        out.append('<h2 id="statistiche" class="has-text-align-center">Statistiche individuali</h2>'
+                   '<p class="pstats-sub">Tocca l\'intestazione di una colonna per ordinare la classifica.</p>'
+                   '<div class="pstats sea-t"><div class="tabs" role="tablist">%s</div>' % ''.join(
+                       '<button class="chip%s" data-tab="%s">%s</button>' % ('' if i else ' on', k, l) for i, (k, l) in enumerate(tipi)))
+        for i, (k, l) in enumerate(tipi):
+            cols = cols_all[k]
+            rows = ['<tr><td>%s</td>%s</tr>' % (giocatore_link(root, r['nome']), ''.join('<td class="n">%s</td>' % e(str(x)) for x in r['v']))
+                    for r in S[k]]
+            tot = {'batting': tot_b, 'pitching': tot_p}.get(k)
+            foot = ('<tfoot><tr class="tot"><td>Totale squadra</td>%s</tr></tfoot>' % ''.join(
+                '<td class="n">%s</td>' % e(str(x)) for x in tot)) if tot else ''
+            tab = '<div class="table-wrap"><table data-sort><thead><tr>%s</tr></thead><tbody>%s</tbody>%s</table></div>' % (
+                '<th data-k="t">Giocatore</th>' + ''.join('<th class="n"><abbr title="%s">%s</abbr></th>' % (e(d), e(c)) for c, d in cols),
+                ''.join(rows), foot)
+            out.append('<div data-tabp="%s"%s>%s<p class="pstats-leg">%s</p></div>' % (
+                k, ' hidden' if i else '', tab, ' · '.join('<b>%s</b> %s' % (e(c), e(d)) for c, d in cols)))
+        out.append('</div>')
+        agg = st.get('aggiornato', '').split('-')
+        out.append('<p class="src">%sFonte: sito FIBS, %s %s. Il totale di squadra è calcolato dalle righe dei giocatori.</p>' % (
+            'Dati letti il %d/%d/%s. ' % (int(agg[2]), int(agg[1]), agg[0]) if len(agg) == 3 else '', e(st['campionato']), y))
+    else:
+        out.append('<p class="sea-no">Le statistiche dei giocatori del %s non sono più consultabili: la FIBS le pubblicava sul vecchio '
+                   'archivio online, che è stato chiuso, e il sito federale attuale ha le statistiche solo dal 2020. '
+                   'Nella scheda della stagione trovi classifica e risultati di tutte le partite.</p>' % y)
+    out.append('<p class="has-text-align-center"><a class="btn r" href="%s">Scheda della stagione %s</a> '
+               '<a class="btn o" href="%s">Tutte le statistiche</a></p>' % (link(root, '%s%s/' % (PZ, y)), y, link(root, STX)))
+    nav = '<nav class="pn">%s%s</nav>' % (
+        '<a class="prev" href="%s"><span>← Stagione precedente</span>%s</a>' % (link(root, '%s%s/' % (STX, prima)), prima) if prima else '<span></span>',
+        '<a class="next" href="%s"><span>Stagione successiva →</span>%s</a>' % (link(root, '%s%s/' % (STX, dopo)), dopo) if dopo else '')
+    title = 'Statistiche %s' % y
+    body = band(root, path, title, 'Lancers · %s %s' % (st['campionato'], y)) + \
+        '<section class="body"><div class="wrap"><div class="content reveal">%s</div>%s</div></section>%s' % (''.join(out), nav, cta(root))
+    shell(path, title + ' – ' + st['campionato'], body,
+          desc='Statistiche dei Lancers Baseball Club nella stagione %s di %s: battuta, lancio e difesa di ogni giocatore.' % (y, st['campionato']),
+          cls='page wide')
+
+
+def build_statistiche():
+    anni = sorted(SEAS['stagioni'])
+    for i, y in enumerate(anni):
+        stats_page(y, anni[i - 1] if i else None, anni[i + 1] if i + 1 < len(anni) else None)
+    path = STX
+    root = '../' * path.count('/')
+    body = band(root, path, 'Statistiche', 'Prima squadra') + (
+        '<section class="body"><div class="wrap"><div class="content reveal"><p class="has-text-align-center">Le statistiche dei Lancers '
+        'stagione per stagione: battuta, lancio e difesa di ogni giocatore, con i migliori dell\'anno e il totale di squadra. '
+        'I dati vengono dal sito FIBS, che le pubblica dal 2020.</p>%s</div></div></section>%s') % (stats_grid(root), cta(root))
+    shell(path, 'Statistiche', body, desc='Le statistiche dei Lancers Baseball Club stagione per stagione.', cls='page wide')
 
 
 def cta(root):
@@ -1783,6 +1951,7 @@ build_shop()
 for i, p in enumerate(POSTS):
     build_post(i, p)
 build_stagioni()
+build_statistiche()
 build_giovanili()
 build_giocatori()
 build_news()

@@ -24,6 +24,10 @@ La prossima partita e il conto alla rovescia compaiono in homepage quando c'è u
 
 `python3 tools/aggiorna_stagioni.py` legge dal sito FIBS classifica, rosa, statistiche e partite di ogni stagione dal 2016 (rose e statistiche esistono solo dal 2020) e le salva in `tools/stagioni.json`. Poi `python3 tools/build.py` genera le schede in `societa/piazzamenti/<anno>/` e i collegamenti nella pagina Piazzamenti. Senza argomenti lo script riscarica solo la stagione in corso; per una nuova stagione va aggiunta una riga a `STAGIONI` nello script.
 
+## Statistiche per stagione
+
+`tools/build.py` genera anche le pagine `squadre-senior/statistiche/<anno>/` (e l'elenco `squadre-senior/statistiche/`) con i dati di `tools/stagioni.json`: riepilogo di squadra, i migliori dell'anno, tabelle di battuta, lancio e difesa ordinabili e totale di squadra. I pulsanti "Statistiche" della pagina Roster Serie B portano qui invece che al sito FIBS. Per il 2016-2019 la FIBS non ha più le statistiche online (il vecchio archivio cnc.fibs.it è chiuso), quindi quelle pagine mostrano solo il riepilogo e rimandano alla scheda della stagione.
+
 ## Giocatori passati
 
 `tools/aggiorna_statistiche.py` scarica le statistiche di carriera di tutti i giocatori comparsi nelle stagioni di `tools/stagioni.json` (non solo di quelli con una scheda scritta dalla società) e salva l'elenco in `tools/giocatori.json`. `tools/build.py` genera una scheda in `squadre-senior/giocatori/<nome>/` per chi non ha una pagina propria e l'elenco `squadre-senior/giocatori-passati/` con chi non è nella rosa dell'ultima stagione. Va lanciato dopo `aggiorna_stagioni.py`.
