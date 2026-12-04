@@ -7,7 +7,7 @@
 window.LANCERS = {
   "social": {
     "facebook": "",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/lancersbaseball1982/",
     "youtube": "https://www.youtube.com/@LancersBC-nh4wu"
   },
   "stagione": {

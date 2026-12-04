@@ -1816,6 +1816,9 @@ def build_home():
 <section class="h-sec h-alt"><div class="wrap">
 <div class="h-sh reveal"><span class="pk">Dal club</span><h2>Ultime notizie</h2><a class="more" href="%(not)s">Tutte le notizie →</a></div>
 <div class="news">%(news)s</div></div></section>
+<section class="h-sec ig-sec"><div class="wrap">
+<div class="h-sh reveal"><span class="pk">Dai nostri social</span><h2>Su Instagram</h2><a class="more" href="https://www.instagram.com/lancersbaseball1982/" target="_blank" rel="noopener">@lancersbaseball1982 →</a></div>
+<script src="%(root)sdata/instagram.js"></script><div class="ig" data-ig></div></div></section>
 <section class="stats"><div class="wrap"><div class="st reveal"><b data-count="%(years)d">%(years)d</b><span>anni di storia</span></div>
 <div class="st reveal"><b data-count="4">4</b><span>squadre in campo</span></div>
 <div class="st reveal"><b data-count="6">6</b><span>anni: l’età per iniziare</span></div>
@@ -1831,7 +1834,7 @@ def build_home():
         contour=CONTOUR, tick=ticker('Lancers Baseball Club'), gioca=link(root, 'gioca-anche-tu/'), ris=link(root, 'squadre-senior/risultati/'),
         stag=e(L['stagione']['nome']), gir=e(L['stagione']['girone']), final=final_card(root), ql=ql, spot=spotlight(root),
         news=news, years=years, np=len(POSTS), tm=tm, live=LIVE, photos=photos, spons=link(root, 'societa/sponsor/'),
-        diventa=link(root, 'societa/diventa-nostro-sponsor/'), **{'not': link(root, 'notizie/')})
+        diventa=link(root, 'societa/diventa-nostro-sponsor/'), root=root, **{'not': link(root, 'notizie/')})
     shell('', '', body, cls='home')
 
 
