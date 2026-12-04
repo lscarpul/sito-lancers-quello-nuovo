@@ -1,10 +1,11 @@
-/* Team Store Lancers: carrello salvato nel browser, prenotazione inviata per email (nessun pagamento online). */
+/* Team Store Lancers: carrello salvato nel browser, prenotazione inviata su WhatsApp (o per email) (nessun pagamento online). */
 (function () {
   var ROOT = (document.currentScript && document.currentScript.src || '').replace(/js\/shop\.js.*$/, '');
   var KEY = 'lancers-carrello';
   var box = document.querySelector('[data-cart]');
   if (!box) return;
   var EMAIL = box.getAttribute('data-email');
+  var WA = (box.getAttribute('data-whatsapp') || '').replace(/[^\d]/g, '');
   var CATS = box.getAttribute('data-cats').split('|');
   var SHOP = box.getAttribute('data-shop');
 
@@ -105,7 +106,7 @@
       '<label>Squadra / categoria<select name="categoria" required><option value="">Scegli…</option>' + opts + '</select></label>' +
       '<label>Cellulare<input name="cellulare" type="tel" required autocomplete="tel" inputmode="tel" placeholder="es. 333 1234567" value="' + esc(d.cellulare || '') + '"></label>' +
       '<p class="cart-pay"><b>Pagamento alla consegna</b>Ritiro al Lancers Field (Porto di Mezzo, Lastra a Signa). Ti contattiamo sul cellulare quando il materiale è pronto.</p>' +
-      '<p class="cart-err" role="alert"></p><button class="btn r" type="submit">Invia la prenotazione</button></form></div></div>';
+      '<p class="cart-err" role="alert"></p><button class="btn r" type="submit">' + (WA ? 'Invia su WhatsApp' : 'Invia la prenotazione') + '</button></form></div></div>';
     if (d.categoria) box.querySelector('select').value = d.categoria;
     bind();
     box.querySelectorAll('[data-d]').forEach(function (b) {
@@ -153,6 +154,13 @@
       '\n\n' + righe + '\n\nTotale da pagare al ritiro: ' + euro(total(c)) + '\nPagamento alla consegna, ritiro al Lancers Field.';
     var mailto = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Ordine Team Store ' + id + ' - ' + nome) + '&body=' + encodeURIComponent(testo);
     var btn = f.querySelector('button[type=submit]');
+    if (WA) {
+      /* ordine su WhatsApp: si apre la chat con la società e il messaggio già scritto */
+      var wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(testo);
+      window.open(wa, '_blank') || (location.href = wa);
+      done(id, nome, c, false, mailto, wa);
+      return;
+    }
     sending = true; btn.disabled = true; btn.textContent = 'Invio in corso…'; err.textContent = '';
     fetch('https://formsubmit.co/ajax/' + EMAIL, {
       method: 'POST',
@@ -166,7 +174,7 @@
       .then(function () { done(id, nome, c, false, mailto); }, function () { done(id, nome, c, true, mailto); });
   }
 
-  function done(id, nome, c, fail, mailto) {
+  function done(id, nome, c, fail, mailto, wa) {
     sending = false;
     if (fail) {
       var f = box.querySelector('.cart-f'), btn = f.querySelector('button[type=submit]');
@@ -177,7 +185,7 @@
     }
     save([]); draft = {}; view = 'ok';
     box.innerHTML = head('Prenotazione inviata') + '<div class="cart-done"><span class="ok-i" aria-hidden="true">✓</span><p>Grazie <b>' + esc(nome.split(' ')[0]) +
-      '</b>, abbiamo ricevuto la tua prenotazione <b>' + id + '</b>.</p><ul>' + c.map(function (i) { return '<li>' + i.qta + ' × ' + esc(i.nome) + ' · ' + esc(i.taglia) + '</li>'; }).join('') +
+      (wa ? '</b>, invia il messaggio che si è aperto su WhatsApp per completare la prenotazione <b>' + id + '</b>. Se non si è aperto, <a href="' + wa + '" target="_blank" rel="noopener">aprilo qui</a>.</p>' : '</b>, abbiamo ricevuto la tua prenotazione <b>' + id + '</b>.</p>') + '<ul>' + c.map(function (i) { return '<li>' + i.qta + ' × ' + esc(i.nome) + ' · ' + esc(i.taglia) + '</li>'; }).join('') +
       '</ul><p class="cart-tot"><span>Da pagare al ritiro</span><b>' + euro(total(c)) + '</b></p><p>Ti scriviamo sul cellulare quando il materiale è pronto da ritirare al Lancers Field.</p>' +
       '<button type="button" class="btn r" data-close>Continua</button></div></div></div>';
     bind(); box.querySelector('[data-close]').addEventListener('click', close);
