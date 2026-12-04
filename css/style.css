@@ -1121,3 +1121,11 @@ table[data-sort] th[aria-sort=ascending]::after{content:" ▴"}
 @media(max-width:700px){.ig-grid{grid-template-columns:1fr 1fr;gap:10px}.ig-grid .ig-p:nth-child(n+7){display:block}.ig-c{display:none}.ig-follow{padding:14px 16px;gap:12px}.ig-follow b{font-size:19px}.ig-follow em{display:none}}
 @media(hover:none){.ig-c{transform:none}}
 @media(max-width:700px){.ig-d{font-size:11px;padding:5px 6px 4px;left:7px;top:7px}}
+/* su WordPress la griglia arriva dal blocco Jetpack "Ultimi post di Instagram" dentro .ig: stesso aspetto */
+.ig .wp-block-jetpack-instagram-gallery{margin:0}
+.ig .wp-block-jetpack-instagram-gallery__grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:14px!important}
+.ig .wp-block-jetpack-instagram-gallery__grid-post{display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--navy);width:auto!important;margin:0!important}
+.ig .wp-block-jetpack-instagram-gallery__grid-post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ig .wp-block-jetpack-instagram-gallery__grid-post:hover img{transform:scale(1.06)}
+@media(max-width:1000px){.ig .wp-block-jetpack-instagram-gallery__grid{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:700px){.ig .wp-block-jetpack-instagram-gallery__grid{grid-template-columns:1fr 1fr!important;gap:10px!important}}
