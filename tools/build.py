@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Genera il sito statico a partire da tools/content.json.  Uso: python3 tools/build.py"""
-import os, re, json, hashlib, html as H
+import os, re, json, hashlib, urllib.parse, html as H
 from bs4 import BeautifulSoup
 
 _D = os.path.dirname(os.path.abspath(__file__)) + "/../"
@@ -278,7 +278,7 @@ def shell(path, title, body, desc='', cls=''):
        root, root, cls, header(root, path), body, footer(root))
     out = os.path.join(ROOT, path, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, 'w', encoding='utf-8').write(prerender(doc.replace('__VER__', VER).replace('__LIVE__', live_btn())))
+    open(out, 'w', encoding='utf-8').write(prerender(doc.replace('__VER__', VER).replace('__LIVE__', live_btn()).replace('__ADDCAL__', addcal())))
     return root
 
 
@@ -391,7 +391,7 @@ def build_page(p):
         title = 'Calendario e classifica Serie B'
         content = re.sub(r'<p>\s*in costruzione\s*</p>', '', content)
         content = re.sub(r'<h2.*?</h2>', '', content, count=1, flags=re.S)
-        content = ('<div data-season-head></div><div class="live-p">' + live_btn() + '</div><div class="sb-grid"><div class="sb-cal"><h3>Calendario e risultati</h3><div data-calendar></div></div>'
+        content = ('<div data-season-head></div><div class="live-p">' + live_btn() + addcal() + '</div><div class="sb-grid"><div class="sb-cal"><h3>Calendario e risultati</h3><div data-calendar></div></div>'
                    '<div class="sb-cls" id="classifica"><h3>Classifica</h3><div data-standings></div>'
                    '<p class="sb-leg">V vinte · P perse · G giocate · Dist. partite di distacco dalla prima. Tocca una partita giocata per aprire il tabellino FIBS.</p></div></div>'
                    '<p class="src" data-source></p><h2 class="has-text-align-center">Il calendario in immagini</h2>') + content
@@ -764,6 +764,90 @@ def live_btn(extra=''):
 
 
 ICO['play'] = '<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9v6l5-3z"/></svg>'
+
+
+# ---- "Aggiungi al calendario": feed .ics delle partite della prima squadra ----
+# Il feed sta su GitHub Pages: l'attività programmata che legge la FIBS lo riscrive a ogni novità,
+# così i calendari di chi si è iscritto (iPhone, Google, Outlook) si aggiornano da soli.
+ICS_PATH = 'data/lancers-partite.ics'
+FEED = 'https://lscarpul.github.io/sito-lancers-quello-nuovo/' + ICS_PATH
+SITO = 'https://lancersbaseballclub.com/'
+
+
+def ics_feed():
+    """Scrive data/lancers-partite.ics con tutte le partite della stagione (orari, campo, punteggio finale)."""
+    import datetime as DT
+    L, games, _ = _stagione()
+    nome = lambda k: L['squadre'].get(k, k)
+    esc = lambda t: str(t).replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\n', '\\n')
+
+    def fold(line):
+        b, out = line.encode('utf-8'), []
+        while len(b) > 74:
+            cut = 74
+            while (b[cut] & 0xC0) == 0x80:
+                cut -= 1
+            out.append(b[:cut].decode('utf-8'))
+            b = b[cut:]
+        out.append(b.decode('utf-8'))
+        return '\r\n '.join(out)
+
+    stamp = L['stagione']['aggiornato'].replace('-', '') + 'T060000Z'
+    ev, seen, prev = [], {}, None
+    for g in games:
+        key = '%s-%s-%s' % (g['data'], g['casa'], g['ospiti'])
+        seen[key] = seen.get(key, 0) + 1
+        uid = '%s-%d@lancersbaseballclub.com' % (key.lower(), seen[key])
+        timed = bool(re.match(r'^\d\d:\d\d$', g['ora']))
+        start, approx = g['when'], False
+        if not timed and prev is not None and prev['data'] == g['data'] and re.match(r'^\d\d:\d\d$', prev['ora']):
+            start, timed, approx = prev['when'] + DT.timedelta(hours=3), True, True   # gara 2: subito dopo gara 1
+        prev = g
+        tit = '%s vs %s' % (nome(g['casa']), nome(g['ospiti']))
+        if g['played']:
+            tit = '%s %d-%d %s (%s)' % (nome(g['casa']), g['puntiCasa'], g['puntiOspiti'], nome(g['ospiti']), 'vittoria' if g['win'] else 'sconfitta')
+        elif g['off']:
+            tit = tit + ' – ' + g['nota'].upper()
+        tit = '⚾ ' + tit
+        desc = ['%s · %s' % (L['stagione']['nome'], L['stagione']['girone']), 'In casa' if g['home'] else 'In trasferta']
+        if g['played']:
+            desc.append('Finale: %s %d – %s %d%s' % (nome(g['casa']), g['puntiCasa'], nome(g['ospiti']), g['puntiOspiti'],
+                                                   (' (%s)' % g['nota']) if g.get('nota') else ''))
+        if approx:
+            desc.append('Gara 2: inizia al termine di gara 1, l\'orario è indicativo.')
+        desc.append('Calendario e classifica: ' + SITO + 'squadre-senior/risultati/')
+        lines = ['BEGIN:VEVENT', 'UID:' + uid, 'DTSTAMP:' + stamp, 'SUMMARY:' + esc(tit), 'LOCATION:' + esc(g['campo']),
+                 'DESCRIPTION:' + esc('\n'.join(desc)), 'URL:' + SITO + 'squadre-senior/risultati/']
+        if timed:
+            end = start + DT.timedelta(hours=3)
+            lines += ['DTSTART;TZID=Europe/Rome:' + start.strftime('%Y%m%dT%H%M%S'), 'DTEND;TZID=Europe/Rome:' + end.strftime('%Y%m%dT%H%M%S')]
+        else:
+            d = start.date()
+            lines += ['DTSTART;VALUE=DATE:' + d.strftime('%Y%m%d'), 'DTEND;VALUE=DATE:' + (d + DT.timedelta(days=1)).strftime('%Y%m%d')]
+        if g['off'] and g['nota'] == 'annullata':
+            lines.append('STATUS:CANCELLED')
+        ev.append('\r\n'.join(fold(x) for x in lines + ['END:VEVENT']))
+    cal = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lancers Baseball Club 1982//Partite//IT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+           'X-WR-CALNAME:Lancers Baseball – Partite', 'X-WR-CALDESC:' + esc('Le partite della prima squadra dei Lancers Baseball Club 1982: orari, campi e risultati.'),
+           'X-WR-TIMEZONE:Europe/Rome', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H',
+           'BEGIN:VTIMEZONE', 'TZID:Europe/Rome',
+           'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+           'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD',
+           'END:VTIMEZONE']
+    open(_D + ICS_PATH, 'w', encoding='utf-8', newline='').write('\r\n'.join([fold(x) for x in cal] + ev + ['END:VCALENDAR']) + '\r\n')
+
+
+def addcal(extra=''):
+    """Pulsante "Aggiungi al calendario": iscrive il telefono al feed delle partite (si aggiorna da solo)."""
+    hostpath = FEED.split('://', 1)[1]
+    google = 'https://calendar.google.com/calendar/render?cid=' + urllib.parse.quote('webcal://' + hostpath, safe='')
+    return ('<details class="addcal%s"><summary><span class="ac-ico" aria-hidden="true">%s</span><span><b>Aggiungi al calendario</b>'
+            '<em>Tutte le partite dei Lancers nel calendario del tuo telefono, sempre aggiornate</em></span></summary>'
+            '<div class="ac-body"><a class="ac-o" href="webcal://%s"><b>iPhone, iPad e Mac</b><span>Apre Calendario: tocca “Iscriviti”</span></a>'
+            '<a class="ac-o" href="%s" target="_blank" rel="noopener"><b>Google Calendar</b><span>Anche su Android: compare nel telefono dopo qualche minuto</span></a>'
+            '<button class="ac-o" type="button" data-copy="%s"><b>Outlook e altri</b><span>Copia il link del calendario e incollalo in “Aggiungi da URL”</span></button>'
+            '<p class="ac-n">Se cambia un orario o arriva un risultato, il tuo calendario si aggiorna da solo. Per toglierlo basta eliminare il calendario “Lancers Baseball – Partite”.</p></div></details>'
+            ) % (extra, ICO['cal'], hostpath, google, FEED)
 
 
 def hub(root, items, cls=''):
@@ -1804,7 +1888,7 @@ def build_home():
 <section class="h-sec h-game"><div class="wrap">
 <div class="h-sh reveal"><span class="pk">%(stag)s · %(gir)s</span><h2>Gameday</h2><a class="more" href="%(ris)s">Calendario completo →</a></div>
 <div class="h-grid">
-<div class="poster season-p reveal"><div class="echo" aria-hidden="true"><i>Stagione</i><i>Stagione</i></div><div data-next-game></div></div>
+<div class="poster season-p reveal"><div class="echo" aria-hidden="true"><i>Stagione</i><i>Stagione</i></div><div data-next-game></div>__ADDCAL__</div>
 %(final)s
 <nav class="h-list reveal" aria-label="Collegamenti rapidi">%(ql)s</nav>
 </div>
@@ -1972,4 +2056,5 @@ build_giovanili()
 build_giocatori()
 build_news()
 build_home()
+ics_feed()
 print('ok', len(D['pages']), 'pagine,', len(POSTS), 'notizie')

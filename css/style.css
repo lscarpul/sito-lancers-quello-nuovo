@@ -1156,3 +1156,21 @@ table[data-sort] th[aria-sort=ascending]::after{content:" ▴"}
 .look-list b{overflow-wrap:anywhere}
 .sp-looks{overflow-x:clip}
 .sp-looks,.shop #catalogo{overflow:hidden}
+/* aggiungi al calendario */
+.addcal{margin-top:14px;background:var(--sf);color:var(--ink);border-radius:8px;border-left:5px solid var(--red);box-shadow:0 6px 20px rgba(13,23,48,.12);text-align:left}
+.addcal summary{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;list-style:none}
+.addcal summary::-webkit-details-marker{display:none}
+.addcal summary:after{content:"+";margin-left:auto;font:700 26px/1 BC,sans-serif;color:var(--red);transition:transform .2s}
+.addcal[open] summary:after{transform:rotate(45deg)}
+.addcal .ac-ico svg{width:30px;height:30px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.addcal summary b{display:block;font-family:BC,sans-serif;font-weight:700;font-size:21px;text-transform:uppercase;letter-spacing:.04em;color:var(--tx);line-height:1.1}
+.addcal summary em{display:block;font-style:normal;font-size:13.5px;color:var(--mute)}
+.addcal .ac-body{display:grid;gap:8px;padding:0 18px 16px}
+.addcal .ac-o,.content .addcal a.ac-o:not(.btn):not([data-lb]){display:block;width:100%;text-align:left;font:inherit;cursor:pointer;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:10px 14px;text-decoration:none;transition:background .15s}
+.addcal .ac-o:hover,.content .addcal a.ac-o:not(.btn):not([data-lb]):hover{background:var(--red);color:#fff}
+.addcal .ac-o b{display:block;font-family:BC,sans-serif;font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
+.addcal .ac-o span{display:block;font-size:13px;color:#c9d1e3}
+.addcal .ac-o:hover span{color:#fff}
+.addcal .ac-n{margin:4px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
+.season-p .addcal{position:relative;margin:0 28px 26px;background:rgba(255,255,255,.06);box-shadow:none}
+@media(max-width:640px){.season-p .addcal{margin:0 18px 20px}.addcal summary b{font-size:19px}}
