@@ -145,7 +145,7 @@ if(!GAME && !DEMO){
     if(f('fPos').value!=='tl')p.set('pos',f('fPos').value);
     if(f('fScale').value!=='1')p.set('scala',f('fScale').value);
     if(!f('fSub').checked)p.set('info','0');
-    const url=location.origin+location.pathname+'?'+p.toString();
+    const u0=new URL(location.href); u0.hash=''; u0.search=p.toString(); const url=u0.toString();
     f('fOut').textContent=id?url:'Inserisci il link o il numero della partita';
     f('fPrev').src=url;
     return id?url:'';
