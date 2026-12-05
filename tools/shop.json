@@ -1057,7 +1057,7 @@
     [
      "game-cap",
      25,
-     4
+     5
     ],
     [
      "bp-jacket",
@@ -1126,13 +1126,13 @@
    "nome": "Allenamento invernale",
    "kicker": "Quando fa freddo",
    "img": "look-invernale.jpg",
-   "w": 1000,
+   "w": 800,
    "h": 1200,
    "punti": [
     [
      "cuffia",
      50,
-     5
+     6
     ],
     [
      "felpa-allenamento",
@@ -1206,18 +1206,18 @@
    "nome": "Trasferta college",
    "kicker": "Fuori dal campo",
    "img": "look-college.jpg",
-   "w": 1000,
+   "w": 800,
    "h": 1200,
    "punti": [
     [
      "college-jacket",
-     36,
-     40
+     40,
+     35
     ],
     [
      "short-officials",
-     60,
-     62
+     57,
+     60
     ]
    ]
   },
@@ -1226,28 +1226,28 @@
    "nome": "Trasferta invernale",
    "kicker": "Fuori dal campo",
    "img": "look-trasferta-invernale.jpg",
-   "w": 904,
+   "w": 800,
    "h": 1200,
    "punti": [
     [
      "cuffia",
-     50,
-     7
+     38,
+     6
     ],
     [
      "softshell",
-     38,
-     35
+     45,
+     32
     ],
     [
      "pants-officials",
-     45,
+     44,
      66
     ],
     [
      "zaino",
-     75,
-     68
+     73,
+     66
     ]
    ]
   },
