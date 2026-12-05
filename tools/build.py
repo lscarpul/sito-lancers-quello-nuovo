@@ -1881,14 +1881,27 @@ def look_html(root, lk, i):
                    % (link(root, 'shop/' + pid + '/'), root, x['img'], e(x['nome']), euro(x['prezzo'])))
     return ('<article class="look reveal%s" id="look-%s"><div class="look-ph"><img src="%simages/shop/%s" alt="%s" loading="lazy" width="%d" height="%d">%s</div>'
             '<div class="look-tx"><span class="pk">%s</span><h3>%s</h3><p>Tocca il + sulla foto o scegli qui sotto.</p><div class="look-list">%s</div></div></article>') % (
-        ' rev' if i % 2 else '', lk['id'], root, lk['img'], e(lk['nome']), lk['w'], lk['h'], ''.join(pts), e(lk['kicker']), e(lk['nome']), ''.join(lis))
+        (' rev' if i % 2 else '') + (' wide' if lk['w'] > lk['h'] else ''), lk['id'], root, lk['img'], e(lk['nome']), lk['w'], lk['h'], ''.join(pts), e(lk['kicker']), e(lk['nome']), ''.join(lis))
+
+
+def look_card(root, lk):
+    pts, chips = [], []
+    for pid, lx, ly in lk['punti']:
+        x = SHOP_P[pid]
+        side = ' l' if lx > 55 else ''
+        pts.append('<a class="hs%s" href="%s" style="left:%s%%;top:%s%%" aria-label="%s, %s"><i aria-hidden="true">+</i><span class="hs-t" aria-hidden="true"><b>%s</b>%s<em>→</em></span></a>'
+                   % (side, link(root, 'shop/' + pid + '/'), lx, ly, e(x['nome']), euro(x['prezzo']), e(x['nome']), euro(x['prezzo'])))
+        chips.append('<a href="%s">%s <span>%s</span></a>' % (link(root, 'shop/' + pid + '/'), e(x['nome']), euro(x['prezzo'])))
+    return ('<article class="look-c reveal" id="look-%s"><div class="look-ph"><img src="%simages/shop/%s" alt="%s" loading="lazy" width="%d" height="%d">%s</div>'
+            '<div class="look-cb"><span class="pk">%s</span><h3>%s</h3><div class="look-chips">%s</div></div></article>') % (
+        lk['id'], root, lk['img'], e(lk['nome']), lk['w'], lk['h'], ''.join(pts), e(lk['kicker']), e(lk['nome']), ''.join(chips))
 
 
 def build_shop():
     path = 'shop/'
     PAGES['shop/']['title'] = 'Team Store'
     root = '../'
-    looks = ''.join(look_html(root, lk, i) for i, lk in enumerate(SHOP['look']))
+    looks = look_html(root, SHOP['look'][0], 0) + '<div class="look-g">%s</div>' % ''.join(look_card(root, lk) for lk in SHOP['look'][1:])
     cards = ''.join(shop_card(root, x) for x in SHOP['prodotti'])
     body = band(root, path, 'Team Store', 'Tifa Lancers, vesti Lancers') + '''
 <section class="sp-how-s"><div class="wrap"><ol class="sp-how reveal">

@@ -40,5 +40,5 @@ La prossima partita e il conto alla rovescia compaiono in homepage quando c'è u
 
 Lo shop (`shop/`) è un finto e-commerce: il carrello resta nel browser e la prenotazione parte come email già compilata dal programma di posta del cliente, senza pagamento online (si paga al ritiro al campo).
 Prodotti, prezzi, taglie, tabelle misure, look e posizione dei "+" sulle foto stanno in `tools/shop.json`; dopo una modifica lanciare `python3 tools/build.py`.
-Le foto prodotto sono in `images/shop/p-*.jpg`, le foto dei look in `images/shop/look-*.jpg` (i "+" sono in percentuale di larghezza/altezza della foto).
+Le foto prodotto sono in `images/shop/p-<id>.jpg`, le foto dei look in `images/shop/look-*.jpg` (i "+" sono in percentuale di larghezza/altezza della foto).
 Quando il cliente conferma, `js/shop.js` apre il suo programma di posta con un'email già compilata (destinatario `email` di `shop.json`, oggetto e dettagli dell'ordine): il cliente deve solo premere Invia.

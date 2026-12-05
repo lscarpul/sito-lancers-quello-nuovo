@@ -1,7 +1,7 @@
 /* Team Store Lancers: carrello salvato nel browser, prenotazione inviata con una email già compilata (nessun pagamento online). */
 (function () {
   var ROOT = (document.currentScript && document.currentScript.src || '').replace(/js\/shop\.js.*$/, '');
-  var KEY = 'lancers-carrello';
+  var KEY = 'lancers-carrello-2';
   var box = document.querySelector('[data-cart]');
   if (!box) return;
   var EMAIL = box.getAttribute('data-email');

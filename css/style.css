@@ -1099,3 +1099,20 @@ table[data-sort] th{cursor:pointer;user-select:none}
 table[data-sort] th[aria-sort]::after{content:" ▾";font-size:12px}
 table[data-sort] th[aria-sort=ascending]::after{content:" ▴"}
 @media(max-width:560px){.st-lead{grid-template-columns:1fr 1fr;gap:10px}.stl b{font-size:32px}}
+/* lookbook a schede */
+.look-g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.look-c{display:flex;flex-direction:column;background:var(--navy);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.look-c .look-ph{max-width:none;border-radius:14px 14px 0 0}
+.look-c .look-ph>img{border-radius:14px 14px 0 0}
+.look-cb{padding:18px 20px 20px;border-top:3px solid var(--red)}
+.look-cb h3{font-size:32px;color:#fff;margin-bottom:12px}
+.look-chips{display:flex;flex-wrap:wrap;gap:6px}
+.look-chips a{font-size:13.5px;font-weight:600;color:#fff;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.2);transition:.15s}
+.look-chips a span{color:var(--mute);font-weight:400}
+.look-chips a:hover{background:var(--red);border-color:var(--red)}.look-chips a:hover span{color:#fff}
+.look-c .hs-t{font-size:13px}
+.look.wide{grid-template-columns:1.6fr 1fr;gap:32px}.look.wide .look-ph{max-width:none}
+.look.wide .look-list a{padding-top:5px;padding-bottom:5px}.look.wide .look-list img{width:48px;height:48px}.look.wide .look-list{grid-template-columns:1fr 1fr;gap:8px}.look.wide .look-list b{font-size:17px}
+@media(max-width:860px){.look.wide{grid-template-columns:1fr}}
+@media(max-width:980px){.look-g{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.look-g{grid-template-columns:1fr}}
