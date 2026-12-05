@@ -1125,3 +1125,4 @@ table[data-sort] th[aria-sort=ascending]::after{content:" ▴"}
 .look>*,.look-g>*,.look-list>*{min-width:0}
 .look-list b{overflow-wrap:anywhere}
 .sp-looks{overflow-x:clip}
+.sp-looks,.shop #catalogo{overflow:hidden}
