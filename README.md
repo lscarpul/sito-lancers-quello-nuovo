@@ -44,7 +44,7 @@ Per accenderla serve il secret `IG_TOKEN` nel repository (Settings → Secrets a
 
 ## Team Store
 
-Lo shop (`shop/`) è un finto e-commerce: il carrello resta nel browser e la prenotazione arriva per email, senza pagamento online (si paga al ritiro al campo).
+Lo shop (`shop/`) è un finto e-commerce: il carrello resta nel browser e la prenotazione parte come email già compilata dal programma di posta del cliente, senza pagamento online (si paga al ritiro al campo).
 Prodotti, prezzi, taglie, tabelle misure, look e posizione dei "+" sulle foto stanno in `tools/shop.json`; dopo una modifica lanciare `python3 tools/build.py`.
-Le foto prodotto sono in `images/shop/p-*.jpg`, le foto dei look in `images/shop/look-*.jpg` (i "+" sono in percentuale di larghezza/altezza della foto).
-L'invio usa FormSubmit (`https://formsubmit.co/ajax/<email>`, logica in `js/shop.js`): al primo ordine FormSubmit manda all'indirizzo in `shop.json` una mail di attivazione da confermare. Se l'invio non riesce, il cliente può mandare l'ordine con la propria email (mailto già compilato).
+Le foto prodotto sono in `images/shop/p-<id>.jpg`, le foto dei look in `images/shop/look-*.jpg` (i "+" sono in percentuale di larghezza/altezza della foto).
+Quando il cliente conferma, `js/shop.js` apre il suo programma di posta con un'email già compilata (destinatario `email` di `shop.json`, oggetto e dettagli dell'ordine): il cliente deve solo premere Invia.

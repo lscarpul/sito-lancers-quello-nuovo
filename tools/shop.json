@@ -1,57 +1,1280 @@
 {
-  "email": "lancers.campo@gmail.com",
-  "consegna": "Ritiro al Lancers Field (Porto di Mezzo, Lastra a Signa) con pagamento alla consegna",
-  "categorie_squadra": ["Serie B", "Amatori", "Under 18", "Under 15", "Under 12", "Minibaseball", "Staff / allenatori", "Genitore / tifoso", "Altro"],
-  "taglie": {
-    "abbigliamento": {
-      "taglie": ["8 anni", "10 anni", "12 anni", "S", "M", "L", "XL", "XXL"],
-      "nota": "Misure in arrivo: se hai dubbi sulla taglia chiedi al campo prima di ordinare."
-    },
-    "felpa": {
-      "taglie": ["8 anni", "10 anni", "12 anni", "S", "M", "L", "XL", "XXL"],
-      "colonne": ["Taglia", "A · Larghezza (cm)", "B · Lunghezza (cm)"],
-      "righe": [["8 anni", 42, 66], ["10 anni", 44, 68], ["12 anni", 46, 70], ["S", 50, 74], ["M", 52, 76], ["L", 54, 78], ["XL", 56, 80], ["XXL", 58, 82]],
-      "nota": "Misure prese a capo disteso: A da ascella ad ascella, B dalla spalla al fondo."
-    },
-    "calze": {
-      "taglie": ["Kid", "Junior", "Man"],
-      "colonne": ["Taglia", "Numero di scarpa"],
-      "righe": [["Kid", "35 – 38"], ["Junior", "39 – 41"], ["Man", "42 – 45"]]
-    },
-    "borsone": {
-      "taglie": ["Unica"],
-      "colonne": ["Taglia", "Capienza"],
-      "righe": [["Unica", "70 litri"]]
-    },
-    "unica": {"taglie": ["Unica"]}
+ "email": "lancersbc@hotmail.it",
+ "consegna": "Ritiro al Lancers Field (Porto di Mezzo, Lastra a Signa) con pagamento alla consegna",
+ "categorie_squadra": [
+  "Serie B",
+  "Amatori",
+  "Under 18",
+  "Under 15",
+  "Under 12",
+  "Minibaseball",
+  "Staff / allenatori",
+  "Genitore / tifoso",
+  "Altro"
+ ],
+ "taglie": {
+  "t-shirt-training": {
+   "taglie": [
+    "8 anni",
+    "12 anni",
+    "16 anni",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "8 anni",
+     38,
+     55
+    ],
+    [
+     "12 anni",
+     42,
+     60
+    ],
+    [
+     "16 anni",
+     46,
+     65
+    ],
+    [
+     "S",
+     48,
+     69
+    ],
+    [
+     "M",
+     51,
+     71
+    ],
+    [
+     "L",
+     54,
+     72
+    ],
+    [
+     "XL",
+     57,
+     73
+    ],
+    [
+     "XXL",
+     60,
+     74
+    ],
+    [
+     "XXXL",
+     63,
+     75
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
   },
-  "prodotti": [
-    {"id": "t-shirt-training", "nome": "T-shirt Training", "cat": "Abbigliamento", "prezzo": 10, "img": "p-07.jpg", "taglie": "abbigliamento", "desc": "La maglia da allenamento blu navy con la scritta Lancers Lastra a Signa Baseball."},
-    {"id": "t-shirt-officials", "nome": "T-shirt Officials", "cat": "Abbigliamento", "prezzo": 10, "img": "p-01.jpg", "taglie": "abbigliamento", "desc": "T-shirt in cotone con lo stemma Lancers Baseball Club sul petto."},
-    {"id": "felpa-rappresentanza", "nome": "Felpa di rappresentanza", "cat": "Abbigliamento", "prezzo": 20, "img": "p-03.jpg", "taglie": "felpa", "desc": "Felpa con cappuccio 50% cotone e 50% poliestere, con lo stemma Lancers sul petto."},
-    {"id": "felpa-training", "nome": "Sweatshirt Training", "cat": "Abbigliamento", "prezzo": 20, "img": "p-19.jpg", "taglie": "abbigliamento", "desc": "Felpa girocollo blu con fascia bianca e scritta Lancers."},
-    {"id": "softshell", "nome": "Softshell Officials", "cat": "Abbigliamento", "prezzo": 40, "img": "p-06.jpg", "taglie": "abbigliamento", "desc": "Giacca softshell con cappuccio, zip intera e la L dei Lancers ricamata."},
-    {"id": "college-jacket", "nome": "College Jacket", "cat": "Abbigliamento", "prezzo": 35, "img": "p-14.jpg", "taglie": "abbigliamento", "desc": "Giubbotto stile college blu con maniche bianche e L rossa."},
-    {"id": "windbreaker", "nome": "Antivento", "cat": "Abbigliamento", "prezzo": 20, "img": "p-11.jpg", "taglie": "abbigliamento", "desc": "Windbreaker blu con scollo a V, per allenarsi col freddo e il vento."},
-    {"id": "batting-cage", "nome": "Batting Cage", "cat": "Abbigliamento", "prezzo": 35, "img": "p-18.jpg", "taglie": "abbigliamento", "desc": "Felpa a maniche corte con cappuccio per la gabbia di battuta e il riscaldamento."},
-    {"id": "pants-officials", "nome": "Pants Officials", "cat": "Abbigliamento", "prezzo": 20, "img": "p-04.jpg", "taglie": "abbigliamento", "desc": "Pantaloni della tuta grigi con la L dei Lancers."},
-    {"id": "short-officials", "nome": "Short Officials", "cat": "Abbigliamento", "prezzo": 15, "img": "p-02.jpg", "taglie": "abbigliamento", "desc": "Pantaloncini in felpa grigi con la L dei Lancers."},
-    {"id": "short-training", "nome": "Short Training", "cat": "Abbigliamento", "prezzo": 15, "img": "p-08.jpg", "taglie": "abbigliamento", "desc": "Pantaloncini blu da allenamento con la scritta Lancers."},
-    {"id": "calzettoni", "nome": "Calzettoni", "cat": "Abbigliamento", "prezzo": 5, "img": "p-13.jpg", "taglie": "calze", "desc": "Calzettoni blu in spugna."},
-    {"id": "game-cap", "nome": "Game Cap", "cat": "Accessori", "prezzo": 12, "img": "p-09.jpg", "taglie": "unica", "desc": "Il cappellino da gara con la L bianca."},
-    {"id": "game-cap-u12", "nome": "Game Cap U12", "cat": "Accessori", "prezzo": 10, "img": "p-10.jpg", "taglie": "unica", "desc": "Il cappellino da gara per i più piccoli."},
-    {"id": "cuffia", "nome": "Cuffia invernale", "cat": "Accessori", "prezzo": 10, "img": "p-05.jpg", "taglie": "unica", "desc": "Cuffia blu con il logo Lancers."},
-    {"id": "scaldacollo", "nome": "Scaldacollo", "cat": "Accessori", "prezzo": 5, "img": "p-12.jpg", "taglie": "unica", "desc": "Scaldacollo in pile con il logo Lancers."},
-    {"id": "borsone", "nome": "Borsone", "cat": "Accessori", "prezzo": 30, "img": "p-17.jpg", "taglie": "borsone", "desc": "Borsone con fondo rigido, 70 litri: c'è posto per tutta l'attrezzatura."},
-    {"id": "zaino", "nome": "Zaino", "cat": "Accessori", "prezzo": 15, "img": "p-16.jpg", "taglie": "unica", "desc": "Zaino blu con la L dei Lancers."},
-    {"id": "sacca-guanto", "nome": "Sacca porta guanto", "cat": "Accessori", "prezzo": 5, "img": "p-15.jpg", "taglie": "unica", "desc": "Sacca con coulisse per il guanto, bianca con il logo Lancers."}
-  ],
-  "look": [
-    {"id": "allenamento", "nome": "Kit allenamento", "kicker": "In campo", "img": "look-allenamento.jpg", "w": 1073, "h": 1600,
-     "punti": [["game-cap", 50, 9], ["t-shirt-training", 50, 33], ["short-training", 42, 60]]},
-    {"id": "antivento", "nome": "Kit antivento", "kicker": "Quando tira vento", "img": "look-antivento.jpg", "w": 1073, "h": 1600,
-     "punti": [["scaldacollo", 50, 19], ["windbreaker", 40, 38], ["short-training", 58, 59], ["calzettoni", 44, 78]]},
-    {"id": "invernale", "nome": "Kit invernale e trasferta", "kicker": "Fuori dal campo", "img": "look-invernale.jpg", "w": 1400, "h": 1223,
-     "punti": [["cuffia", 27, 7], ["softshell", 28, 33], ["pants-officials", 35, 70], ["zaino", 45, 58]]}
-  ]
+  "t-shirt-officials": {
+   "taglie": [
+    "5/6 anni",
+    "7/8 anni",
+    "9/10 anni",
+    "11/12 anni",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "5/6 anni",
+     36,
+     47
+    ],
+    [
+     "7/8 anni",
+     39,
+     51
+    ],
+    [
+     "9/10 anni",
+     43,
+     55
+    ],
+    [
+     "11/12 anni",
+     47,
+     59
+    ],
+    [
+     "S",
+     49,
+     69
+    ],
+    [
+     "M",
+     52,
+     71
+    ],
+    [
+     "L",
+     55,
+     73
+    ],
+    [
+     "XL",
+     58,
+     75
+    ],
+    [
+     "XXL",
+     62,
+     77
+    ],
+    [
+     "XXXL",
+     70,
+     81
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
+  },
+  "felpa-rappresentanza": {
+   "taglie": [
+    "5/6 anni",
+    "7/8 anni",
+    "9/10 anni",
+    "11/12 anni",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "5/6 anni",
+     36,
+     44
+    ],
+    [
+     "7/8 anni",
+     39,
+     48
+    ],
+    [
+     "9/10 anni",
+     42,
+     52
+    ],
+    [
+     "11/12 anni",
+     45,
+     56
+    ],
+    [
+     "XS",
+     51,
+     65
+    ],
+    [
+     "S",
+     54,
+     67
+    ],
+    [
+     "M",
+     57,
+     69
+    ],
+    [
+     "L",
+     60,
+     71
+    ],
+    [
+     "XL",
+     63,
+     73
+    ],
+    [
+     "XXL",
+     66,
+     75
+    ],
+    [
+     "XXXL",
+     72,
+     78
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
+  },
+  "felpa-allenamento": {
+   "taglie": [
+    "8 anni",
+    "10 anni",
+    "12 anni",
+    "14 anni",
+    "16 anni",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "8 anni",
+     39,
+     50
+    ],
+    [
+     "10 anni",
+     42,
+     53
+    ],
+    [
+     "12 anni",
+     44,
+     56
+    ],
+    [
+     "14 anni",
+     47,
+     59
+    ],
+    [
+     "16 anni",
+     49,
+     62
+    ],
+    [
+     "S",
+     52,
+     69
+    ],
+    [
+     "M",
+     54,
+     71
+    ],
+    [
+     "L",
+     57,
+     73
+    ],
+    [
+     "XL",
+     60,
+     75
+    ],
+    [
+     "XXL",
+     64,
+     77
+    ],
+    [
+     "XXXL",
+     68,
+     79
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
+  },
+  "bp-jacket": {
+   "taglie": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)"
+   ],
+   "righe": [
+    [
+     "XS",
+     52
+    ],
+    [
+     "S",
+     54
+    ],
+    [
+     "M",
+     56
+    ],
+    [
+     "L",
+     58
+    ],
+    [
+     "XL",
+     60
+    ],
+    [
+     "XXL",
+     62
+    ],
+    [
+     "XXXL",
+     64
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
+  },
+  "windbreaker": {
+   "taglie": [
+    "5/6 anni",
+    "7/8 anni",
+    "9/10 anni",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "5/6 anni",
+     47,
+     56
+    ],
+    [
+     "7/8 anni",
+     50,
+     60
+    ],
+    [
+     "9/10 anni",
+     53,
+     64
+    ],
+    [
+     "S",
+     56,
+     69
+    ],
+    [
+     "M",
+     59,
+     72
+    ],
+    [
+     "L",
+     62,
+     75
+    ],
+    [
+     "XL",
+     65,
+     77
+    ],
+    [
+     "XXL",
+     68,
+     79
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
+  },
+  "softshell": {
+   "taglie": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "XS",
+     51,
+     73
+    ],
+    [
+     "S",
+     53,
+     74
+    ],
+    [
+     "M",
+     55,
+     75
+    ],
+    [
+     "L",
+     58,
+     76
+    ],
+    [
+     "XL",
+     62,
+     77
+    ],
+    [
+     "XXL",
+     65,
+     78
+    ],
+    [
+     "XXXL",
+     67,
+     79
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
+  },
+  "college-jacket": {
+   "taglie": [
+    "5/6 anni",
+    "7/8 anni",
+    "9/10 anni",
+    "11/12 anni",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "5/6 anni",
+     41,
+     48
+    ],
+    [
+     "7/8 anni",
+     43,
+     52
+    ],
+    [
+     "9/10 anni",
+     46,
+     57
+    ],
+    [
+     "11/12 anni",
+     49,
+     62
+    ],
+    [
+     "XS",
+     44,
+     62
+    ],
+    [
+     "S",
+     48,
+     65
+    ],
+    [
+     "M",
+     52,
+     68
+    ],
+    [
+     "L",
+     56,
+     71
+    ],
+    [
+     "XL",
+     60,
+     74
+    ],
+    [
+     "XXL",
+     64,
+     77
+    ],
+    [
+     "XXXL",
+     68,
+     80
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
+  },
+  "pants-officials": {
+   "taglie": [
+    "5/6 anni",
+    "7/8 anni",
+    "9/10 anni",
+    "11/12 anni",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "5/6 anni",
+     28,
+     67
+    ],
+    [
+     "7/8 anni",
+     30,
+     76
+    ],
+    [
+     "9/10 anni",
+     32,
+     83
+    ],
+    [
+     "11/12 anni",
+     34,
+     90
+    ],
+    [
+     "S",
+     38,
+     101
+    ],
+    [
+     "M",
+     40,
+     103
+    ],
+    [
+     "L",
+     42,
+     105
+    ],
+    [
+     "XL",
+     44,
+     107
+    ],
+    [
+     "XXL",
+     46,
+     109
+    ],
+    [
+     "XXXL",
+     48,
+     110
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
+  },
+  "short-officials": {
+   "taglie": [
+    "5/6 anni",
+    "7/8 anni",
+    "9/10 anni",
+    "11/12 anni",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "5/6 anni",
+     26,
+     30
+    ],
+    [
+     "7/8 anni",
+     28,
+     33
+    ],
+    [
+     "9/10 anni",
+     30,
+     35
+    ],
+    [
+     "11/12 anni",
+     32,
+     37
+    ],
+    [
+     "S",
+     32,
+     42
+    ],
+    [
+     "M",
+     34,
+     45
+    ],
+    [
+     "L",
+     36,
+     47
+    ],
+    [
+     "XL",
+     38,
+     49
+    ],
+    [
+     "XXL",
+     40,
+     51
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
+  },
+  "short-training": {
+   "taglie": [
+    "8 anni",
+    "10 anni",
+    "12 anni",
+    "14 anni",
+    "16 anni",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "8 anni",
+     29,
+     35
+    ],
+    [
+     "10 anni",
+     30,
+     37
+    ],
+    [
+     "12 anni",
+     31,
+     39
+    ],
+    [
+     "14 anni",
+     32,
+     41
+    ],
+    [
+     "16 anni",
+     33,
+     42
+    ],
+    [
+     "S",
+     34,
+     42
+    ],
+    [
+     "M",
+     36,
+     44
+    ],
+    [
+     "L",
+     38,
+     45
+    ],
+    [
+     "XL",
+     40,
+     47
+    ],
+    [
+     "XXL",
+     43,
+     48
+    ],
+    [
+     "XXXL",
+     46,
+     50
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza da ascella ad ascella, altezza dalla spalla al fondo."
+  },
+  "calzettoni": {
+   "taglie": [
+    "Kid",
+    "Junior",
+    "Man"
+   ],
+   "colonne": [
+    "Taglia",
+    "Numero di scarpa"
+   ],
+   "righe": [
+    [
+     "Kid",
+     "31 – 34"
+    ],
+    [
+     "Junior",
+     "35 – 40"
+    ],
+    [
+     "Man",
+     "41 – 46"
+    ]
+   ]
+  },
+  "game-cap": {
+   "taglie": [
+    "Unica"
+   ]
+  },
+  "game-cap-u12": {
+   "taglie": [
+    "Unica"
+   ]
+  },
+  "cuffia": {
+   "taglie": [
+    "Unica"
+   ]
+  },
+  "scaldacollo": {
+   "taglie": [
+    "Unica"
+   ]
+  },
+  "borsone": {
+   "taglie": [
+    "Unica"
+   ]
+  },
+  "zaino": {
+   "taglie": [
+    "Unica"
+   ]
+  },
+  "sacca-guanto": {
+   "taglie": [
+    "Unica"
+   ]
+  }
+ },
+ "prodotti": [
+  {
+   "id": "t-shirt-training",
+   "nome": "T-shirt allenamento",
+   "cat": "Abbigliamento",
+   "prezzo": 10,
+   "img": "p-t-shirt-training.jpg",
+   "taglie": "t-shirt-training",
+   "desc": "T-shirt tecnica traspirante con maniche raglan."
+  },
+  {
+   "id": "t-shirt-officials",
+   "nome": "T-shirt ufficiale",
+   "cat": "Abbigliamento",
+   "prezzo": 10,
+   "img": "p-t-shirt-officials.jpg",
+   "taglie": "t-shirt-officials",
+   "desc": "T-shirt 100% cotone a maniche corte, con lo stemma Lancers Baseball Club sul petto."
+  },
+  {
+   "id": "felpa-rappresentanza",
+   "nome": "Felpa ufficiale",
+   "cat": "Abbigliamento",
+   "prezzo": 22,
+   "img": "p-felpa-rappresentanza.jpg",
+   "taglie": "felpa-rappresentanza",
+   "desc": "felpa con cappuccio 50% cotone 50% poliestere."
+  },
+  {
+   "id": "felpa-allenamento",
+   "nome": "Felpa allenamento",
+   "cat": "Abbigliamento",
+   "prezzo": 25,
+   "img": "p-felpa-allenamento.jpg",
+   "taglie": "felpa-allenamento",
+   "desc": "Felpa allenamento in poliestere con zip corta, collo, polsini e fondo in costina."
+  },
+  {
+   "id": "bp-jacket",
+   "nome": "BP Jacket",
+   "cat": "Abbigliamento",
+   "prezzo": 40,
+   "img": "p-bp-jacket.jpg",
+   "taglie": "bp-jacket",
+   "desc": "Maglia tecnica con cappuccio e zip corta in tessuto traspirante."
+  },
+  {
+   "id": "windbreaker",
+   "nome": "Antivento",
+   "cat": "Abbigliamento",
+   "prezzo": 25,
+   "img": "p-windbreaker.jpg",
+   "taglie": "windbreaker",
+   "desc": "Antivento in poliestere, collo V e polsini con elastici."
+  },
+  {
+   "id": "softshell",
+   "nome": "Giacca softshell",
+   "cat": "Abbigliamento",
+   "prezzo": 40,
+   "img": "p-softshell.jpg",
+   "taglie": "softshell",
+   "desc": "Giubbotto softshell  a 2 strati, idrorepellente e resistente al vento."
+  },
+  {
+   "id": "college-jacket",
+   "nome": "Giacca college",
+   "cat": "Abbigliamento",
+   "prezzo": 40,
+   "img": "p-college-jacket.jpg",
+   "taglie": "college-jacket",
+   "desc": "Giubbotto stile college blu con maniche bianche e la L rossa dei Lancers."
+  },
+  {
+   "id": "pants-officials",
+   "nome": "Pantalone ufficiale",
+   "cat": "Abbigliamento",
+   "prezzo": 22,
+   "img": "p-pants-officials.jpg",
+   "taglie": "pants-officials",
+   "desc": "pantalone 60% cotone 40% poliestere con tasche chiusura a zip."
+  },
+  {
+   "id": "short-officials",
+   "nome": "Short ufficiale",
+   "cat": "Abbigliamento",
+   "prezzo": 15,
+   "img": "p-short-officials.jpg",
+   "taglie": "short-officials",
+   "desc": "Bermuda sportivi in cotone, girovita elasticizzato e cordoncino regolabile, tasche laterali."
+  },
+  {
+   "id": "short-training",
+   "nome": "Short allenamento",
+   "cat": "Abbigliamento",
+   "prezzo": 15,
+   "img": "p-short-training.jpg",
+   "taglie": "short-training",
+   "desc": "Short sportivi traspiranti, slip interno a rete, girovita elasticizzato con cordoncino."
+  },
+  {
+   "id": "calzettoni",
+   "nome": "Calzettoni",
+   "cat": "Abbigliamento",
+   "prezzo": 5,
+   "img": "p-calzettoni.jpg",
+   "taglie": "calzettoni",
+   "desc": "Calzettoni sportivi in costina di grande durata."
+  },
+  {
+   "id": "game-cap",
+   "nome": "Cappello gara",
+   "cat": "Accessori",
+   "prezzo": 15,
+   "img": "p-game-cap.jpg",
+   "taglie": "game-cap",
+   "desc": "Cappello a 6 pannelli in poliestere riciclato."
+  },
+  {
+   "id": "game-cap-u12",
+   "nome": "Cappello gara junior",
+   "cat": "Accessori",
+   "prezzo": 12,
+   "img": "p-game-cap-u12.jpg",
+   "taglie": "game-cap-u12",
+   "desc": "Cappellino a 5 pannelli in poliestere riciclato con visiera precurvata."
+  },
+  {
+   "id": "cuffia",
+   "nome": "Zuccotto",
+   "cat": "Accessori",
+   "prezzo": 12,
+   "img": "p-cuffia.jpg",
+   "taglie": "cuffia",
+   "desc": "Berretto in maglia a doppio strato."
+  },
+  {
+   "id": "scaldacollo",
+   "nome": "Scaldacollo",
+   "cat": "Accessori",
+   "prezzo": 6,
+   "img": "p-scaldacollo.jpg",
+   "taglie": "scaldacollo",
+   "desc": "Scaldacollo con finitura in pile e regolazione elastica."
+  },
+  {
+   "id": "borsone",
+   "nome": "Borsone",
+   "cat": "Accessori",
+   "prezzo": 35,
+   "img": "p-borsone.jpg",
+   "taglie": "borsone",
+   "desc": "Borsa sport con fondo rigido 90 litri."
+  },
+  {
+   "id": "zaino",
+   "nome": "Zainetto",
+   "cat": "Accessori",
+   "prezzo": 15,
+   "img": "p-zaino.jpg",
+   "taglie": "zaino",
+   "desc": "Zainetto trekking in poliestere con tasca."
+  },
+  {
+   "id": "sacca-guanto",
+   "nome": "Sacca guantone",
+   "cat": "Accessori",
+   "prezzo": 6,
+   "img": "p-sacca-guanto.jpg",
+   "taglie": "sacca-guanto",
+   "desc": "Sacca in poliestere con lacci."
+  }
+ ],
+ "look": [
+  {
+   "id": "kit",
+   "nome": "Il kit completo",
+   "kicker": "Tutto il materiale",
+   "img": "look-kit.jpg",
+   "w": 1200,
+   "h": 896,
+   "punti": [
+    [
+     "borsone",
+     20,
+     22
+    ],
+    [
+     "sacca-guanto",
+     85,
+     30
+    ],
+    [
+     "game-cap-u12",
+     46,
+     43
+    ],
+    [
+     "game-cap",
+     61,
+     42
+    ],
+    [
+     "bp-jacket",
+     25,
+     57
+    ],
+    [
+     "t-shirt-officials",
+     75,
+     52
+    ],
+    [
+     "pants-officials",
+     73,
+     76
+    ],
+    [
+     "calzettoni",
+     20,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "allenamento",
+   "nome": "Allenamento",
+   "kicker": "In campo",
+   "img": "look-allenamento.jpg",
+   "w": 805,
+   "h": 1200,
+   "punti": [
+    [
+     "game-cap",
+     25,
+     6
+    ],
+    [
+     "bp-jacket",
+     42,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "leggero",
+   "nome": "Allenamento leggero",
+   "kicker": "Quando fa caldo",
+   "img": "look-leggero.jpg",
+   "w": 805,
+   "h": 1200,
+   "punti": [
+    [
+     "game-cap",
+     49,
+     8
+    ],
+    [
+     "t-shirt-training",
+     50,
+     30
+    ],
+    [
+     "short-training",
+     45,
+     58
+    ]
+   ]
+  },
+  {
+   "id": "antivento",
+   "nome": "Antivento",
+   "kicker": "Quando tira vento",
+   "img": "look-antivento.jpg",
+   "w": 805,
+   "h": 1200,
+   "punti": [
+    [
+     "scaldacollo",
+     50,
+     20
+    ],
+    [
+     "windbreaker",
+     40,
+     38
+    ],
+    [
+     "short-training",
+     40,
+     62
+    ],
+    [
+     "calzettoni",
+     42,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "invernale",
+   "nome": "Allenamento invernale",
+   "kicker": "Quando fa freddo",
+   "img": "look-invernale.jpg",
+   "w": 1000,
+   "h": 1200,
+   "punti": [
+    [
+     "cuffia",
+     50,
+     9
+    ],
+    [
+     "felpa-allenamento",
+     40,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "under",
+   "nome": "Allenamento giovanili",
+   "kicker": "Per i più piccoli",
+   "img": "look-under.jpg",
+   "w": 805,
+   "h": 1200,
+   "punti": [
+    [
+     "game-cap-u12",
+     50,
+     10
+    ],
+    [
+     "t-shirt-training",
+     52,
+     33
+    ],
+    [
+     "felpa-allenamento",
+     32,
+     60
+    ],
+    [
+     "short-training",
+     60,
+     57
+    ],
+    [
+     "calzettoni",
+     57,
+     78
+    ]
+   ]
+  },
+  {
+   "id": "trasferta",
+   "nome": "Trasferta",
+   "kicker": "In viaggio con la squadra",
+   "img": "look-trasferta.jpg",
+   "w": 805,
+   "h": 1200,
+   "punti": [
+    [
+     "felpa-rappresentanza",
+     55,
+     35
+    ],
+    [
+     "pants-officials",
+     58,
+     63
+    ],
+    [
+     "sacca-guanto",
+     25,
+     72
+    ]
+   ]
+  },
+  {
+   "id": "college",
+   "nome": "Trasferta college",
+   "kicker": "Fuori dal campo",
+   "img": "look-college.jpg",
+   "w": 1000,
+   "h": 1200,
+   "punti": [
+    [
+     "college-jacket",
+     36,
+     40
+    ],
+    [
+     "short-officials",
+     60,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "trasferta-invernale",
+   "nome": "Trasferta invernale",
+   "kicker": "Fuori dal campo",
+   "img": "look-trasferta-invernale.jpg",
+   "w": 904,
+   "h": 1200,
+   "punti": [
+    [
+     "cuffia",
+     50,
+     7
+    ],
+    [
+     "softshell",
+     38,
+     35
+    ],
+    [
+     "pants-officials",
+     45,
+     66
+    ],
+    [
+     "zaino",
+     75,
+     68
+    ]
+   ]
+  },
+  {
+   "id": "trasferta-leggero",
+   "nome": "Trasferta leggera",
+   "kicker": "D’estate",
+   "img": "look-trasferta-leggero.jpg",
+   "w": 805,
+   "h": 1200,
+   "punti": [
+    [
+     "t-shirt-officials",
+     50,
+     30
+    ],
+    [
+     "short-officials",
+     40,
+     58
+    ],
+    [
+     "borsone",
+     80,
+     82
+    ]
+   ]
+  }
+ ]
 }

@@ -1,7 +1,7 @@
-/* Team Store Lancers: carrello salvato nel browser, prenotazione inviata per email (nessun pagamento online). */
+/* Team Store Lancers: carrello salvato nel browser, prenotazione inviata con una email già compilata (nessun pagamento online). */
 (function () {
   var ROOT = (document.currentScript && document.currentScript.src || '').replace(/js\/shop\.js.*$/, '');
-  var KEY = 'lancers-carrello';
+  var KEY = 'lancers-carrello-2';
   var box = document.querySelector('[data-cart]');
   if (!box) return;
   var EMAIL = box.getAttribute('data-email');
@@ -105,7 +105,7 @@
       '<label>Squadra / categoria<select name="categoria" required><option value="">Scegli…</option>' + opts + '</select></label>' +
       '<label>Cellulare<input name="cellulare" type="tel" required autocomplete="tel" inputmode="tel" placeholder="es. 333 1234567" value="' + esc(d.cellulare || '') + '"></label>' +
       '<p class="cart-pay"><b>Pagamento alla consegna</b>Ritiro al Lancers Field (Porto di Mezzo, Lastra a Signa). Ti contattiamo sul cellulare quando il materiale è pronto.</p>' +
-      '<p class="cart-err" role="alert"></p><button class="btn r" type="submit">Invia la prenotazione</button></form></div></div>';
+      '<p class="cart-err" role="alert"></p><button class="btn r" type="submit">' + 'Prepara l’email di prenotazione' + '</button></form></div></div>';
     if (d.categoria) box.querySelector('select').value = d.categoria;
     bind();
     box.querySelectorAll('[data-d]').forEach(function (b) {
@@ -152,34 +152,20 @@
     var testo = 'Prenotazione ' + id + '\n\nNome: ' + nome + '\nSquadra / categoria: ' + cat + '\nCellulare: ' + tel +
       '\n\n' + righe + '\n\nTotale da pagare al ritiro: ' + euro(total(c)) + '\nPagamento alla consegna, ritiro al Lancers Field.';
     var mailto = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Ordine Team Store ' + id + ' - ' + nome) + '&body=' + encodeURIComponent(testo);
-    var btn = f.querySelector('button[type=submit]');
-    sending = true; btn.disabled = true; btn.textContent = 'Invio in corso…'; err.textContent = '';
-    fetch('https://formsubmit.co/ajax/' + EMAIL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        _subject: 'Ordine Team Store ' + id + ' - ' + nome, _template: 'box', _captcha: 'false',
-        Ordine: id, Nome: nome, 'Squadra / categoria': cat, Cellulare: tel,
-        Articoli: righe, Totale: euro(total(c)), Pagamento: 'Alla consegna, ritiro al Lancers Field'
-      })
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== 'true') throw j; }); })
-      .then(function () { done(id, nome, c, false, mailto); }, function () { done(id, nome, c, true, mailto); });
+    /* si apre il programma di posta con l'email già pronta: basta premere Invia */
+    location.href = mailto;
+    done(id, nome, c, mailto);
   }
 
-  function done(id, nome, c, fail, mailto) {
+  function done(id, nome, c, mailto) {
     sending = false;
-    if (fail) {
-      var f = box.querySelector('.cart-f'), btn = f.querySelector('button[type=submit]');
-      btn.disabled = false; btn.textContent = 'Riprova';
-      f.querySelector('.cart-err').innerHTML = 'Non siamo riusciti a inviare la prenotazione da qui. ' +
-        '<a class="btn r" href="' + mailto + '">Inviala con la tua email</a>Si apre il programma di posta con l’ordine già scritto.';
-      return;
-    }
     save([]); draft = {}; view = 'ok';
-    box.innerHTML = head('Prenotazione inviata') + '<div class="cart-done"><span class="ok-i" aria-hidden="true">✓</span><p>Grazie <b>' + esc(nome.split(' ')[0]) +
-      '</b>, abbiamo ricevuto la tua prenotazione <b>' + id + '</b>.</p><ul>' + c.map(function (i) { return '<li>' + i.qta + ' × ' + esc(i.nome) + ' · ' + esc(i.taglia) + '</li>'; }).join('') +
+    box.innerHTML = head('Ultimo passo') + '<div class="cart-done"><span class="ok-i" aria-hidden="true">✉</span><p>Grazie <b>' + esc(nome.split(' ')[0]) +
+      '</b>! Si è aperta un’email già compilata con la prenotazione <b>' + id + '</b>: <b>premi Invia</b> per completarla.</p>' +
+      '<p><a class="btn r" href="' + mailto + '">Riapri l’email</a></p><p class="cart-pay">Se non si apre niente, scrivi a <b>' + esc(EMAIL) + '</b> con l’elenco qui sotto.</p><ul>' +
+      c.map(function (i) { return '<li>' + i.qta + ' × ' + esc(i.nome) + ' · ' + esc(i.taglia) + '</li>'; }).join('') +
       '</ul><p class="cart-tot"><span>Da pagare al ritiro</span><b>' + euro(total(c)) + '</b></p><p>Ti scriviamo sul cellulare quando il materiale è pronto da ritirare al Lancers Field.</p>' +
-      '<button type="button" class="btn r" data-close>Continua</button></div></div></div>';
+      '<button type="button" class="btn o" data-close>Continua</button></div></div></div>';
     bind(); box.querySelector('[data-close]').addEventListener('click', close);
   }
 
