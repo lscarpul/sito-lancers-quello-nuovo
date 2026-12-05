@@ -1048,8 +1048,8 @@
   },
   {
    "id": "allenamento",
-   "nome": "Allenamento",
-   "kicker": "In campo",
+   "nome": "Batting practice",
+   "kicker": "In gabbia di battuta",
    "img": "look-allenamento.jpg",
    "w": 805,
    "h": 1200,
@@ -1057,18 +1057,18 @@
     [
      "game-cap",
      25,
-     6
+     4
     ],
     [
      "bp-jacket",
-     42,
+     31,
      40
     ]
    ]
   },
   {
    "id": "leggero",
-   "nome": "Allenamento leggero",
+   "nome": "Allenamento estivo",
    "kicker": "Quando fa caldo",
    "img": "look-leggero.jpg",
    "w": 805,
@@ -1077,12 +1077,12 @@
     [
      "game-cap",
      49,
-     8
+     7
     ],
     [
      "t-shirt-training",
      50,
-     30
+     33
     ],
     [
      "short-training",
@@ -1132,12 +1132,12 @@
     [
      "cuffia",
      50,
-     9
+     5
     ],
     [
      "felpa-allenamento",
-     40,
-     35
+     52,
+     38
     ]
    ]
   },
