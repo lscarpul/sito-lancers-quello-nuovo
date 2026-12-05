@@ -38,6 +38,12 @@ La prossima partita e il conto alla rovescia compaiono in homepage quando c'è u
 
 `python3 tools/aggiorna_giovanili.py` legge dal sito FIBS classifica, partite e (quando c'è) rosa delle squadre Under 12, Under 15 e Under 18 e le salva in `tools/giovanili.json`; `tools/build.py` genera le schede in `giovanili/stagioni/<categoria>-<anno>/`. Senza argomenti aggiorna solo l'anno in corso e cerca da solo se i Lancers sono iscritti; `--tutte` riscarica tutto. Per i ragazzi non vengono mostrati l'anno di nascita né collegamenti a schede personali.
 
+## Post Instagram in homepage
+
+La sezione "Su Instagram" della homepage mostra gli ultimi 8 post di [@lancersbaseball1982](https://www.instagram.com/lancersbaseball1982/), letti da `data/instagram.js` (le foto sono copiate in `images/instagram/`, perché i link di Instagram scadono). Finché non ci sono post salvati compare solo il riquadro "Seguici su Instagram".
+`tools/aggiorna_instagram.py` scarica i post con l'API ufficiale di Instagram e riscrive quei file; la GitHub Action `.github/workflows/instagram.yml` lo lancia tre volte al giorno (6:17, 12:17, 18:17 UTC) e una volta a settimana rinnova il token, che altrimenti scadrebbe dopo 60 giorni.
+Per accenderla serve il secret `IG_TOKEN` nel repository (Settings → Secrets and variables → Actions): è il token "Instagram API with Instagram Login" dell'account, che deve essere professionale (Business o Creator). Se il rinnovo restituisce un token nuovo, il secret facoltativo `GH_PAT` (token GitHub con permesso Secrets: write) permette all'Action di salvarlo da sola.
+
 ## Team Store
 
 Lo shop (`shop/`) è un finto e-commerce: il carrello resta nel browser e la prenotazione parte come email già compilata dal programma di posta del cliente, senza pagamento online (si paga al ritiro al campo).

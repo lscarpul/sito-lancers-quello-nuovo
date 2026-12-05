@@ -1099,6 +1099,36 @@ table[data-sort] th{cursor:pointer;user-select:none}
 table[data-sort] th[aria-sort]::after{content:" ▾";font-size:12px}
 table[data-sort] th[aria-sort=ascending]::after{content:" ▴"}
 @media(max-width:560px){.st-lead{grid-template-columns:1fr 1fr;gap:10px}.stl b{font-size:32px}}
+/* ---- homepage: ultimi post Instagram ---- */
+.ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ig-p{position:relative;display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--navy)}
+.ig-p img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ig-p:hover img,.ig-p:focus-visible img{transform:scale(1.06)}
+.ig-t{position:absolute;top:10px;right:10px;width:26px;height:26px;display:grid;place-items:center;background:rgba(13,23,48,.55);border-radius:50%}
+.ig-t svg{width:15px;height:15px;fill:#fff}
+.ig-c{position:absolute;inset:auto 0 0 0;padding:44px 14px 12px;background:linear-gradient(0deg,rgba(8,16,31,.95) 0%,rgba(8,16,31,.7) 55%,rgba(8,16,31,0) 100%);color:#fff;font-size:13.5px;line-height:1.35;transform:translateY(100%);transition:transform .3s}
+.ig-p:hover .ig-c,.ig-p:focus-visible .ig-c{transform:none}
+.ig-d{position:absolute;left:10px;top:10px;font-family:BC,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;line-height:1;color:#fff;background:var(--red);padding:6px 8px 5px;border-radius:3px}
+.ig-c span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;color:#dfe5f2}
+.ig-follow{display:flex;align-items:center;gap:16px;margin-top:22px;padding:18px 22px;border-radius:8px;background:var(--navy);border-left:6px solid var(--red);color:#fff;transition:background .2s,transform .2s}
+.ig-follow:hover{background:#1c2d52;transform:translateY(-3px)}
+.ig-follow svg{flex:none;width:40px;height:40px;fill:#fff}
+.ig-follow span{flex:1;display:flex;flex-direction:column;color:#9aa6bf;font-size:15px}
+.ig-follow b{font-family:BC,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:22px;color:#fff}
+.ig-follow em{font-style:normal;font-family:BC,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:var(--red);padding:9px 18px;border-radius:4px}
+.ig-empty .ig-follow{margin-top:0}
+@media(max-width:1000px){.ig-grid{grid-template-columns:repeat(3,1fr)}.ig-grid .ig-p:nth-child(n+7){display:none}}
+@media(max-width:700px){.ig-grid{grid-template-columns:1fr 1fr;gap:10px}.ig-grid .ig-p:nth-child(n+7){display:block}.ig-c{display:none}.ig-follow{padding:14px 16px;gap:12px}.ig-follow b{font-size:19px}.ig-follow em{display:none}}
+@media(hover:none){.ig-c{transform:none}}
+@media(max-width:700px){.ig-d{font-size:11px;padding:5px 6px 4px;left:7px;top:7px}}
+/* su WordPress la griglia arriva dal blocco Jetpack "Ultimi post di Instagram" dentro .ig: stesso aspetto */
+.ig .wp-block-jetpack-instagram-gallery{margin:0}
+.ig .wp-block-jetpack-instagram-gallery__grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:14px!important}
+.ig .wp-block-jetpack-instagram-gallery__grid-post{display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--navy);width:auto!important;margin:0!important}
+.ig .wp-block-jetpack-instagram-gallery__grid-post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ig .wp-block-jetpack-instagram-gallery__grid-post:hover img{transform:scale(1.06)}
+@media(max-width:1000px){.ig .wp-block-jetpack-instagram-gallery__grid{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:700px){.ig .wp-block-jetpack-instagram-gallery__grid{grid-template-columns:1fr 1fr!important;gap:10px!important}}
 /* lookbook a schede */
 .look-g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .look-c{display:flex;flex-direction:column;background:var(--navy);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
