@@ -162,6 +162,15 @@
     });
   });
 
+  /* ---- "Aggiungi al calendario": copia il link del feed ---- */
+  $$('.addcal [data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var u = b.dataset.copy, sp = b.querySelector('span'), done = function () { sp.textContent = 'Link copiato! Incollalo in “Aggiungi calendario da URL”'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, function () { window.prompt('Copia questo link:', u); });
+      else window.prompt('Copia questo link:', u);
+    });
+  });
+
   /* ---- stagione: prossima partita, risultati, classifica, social (dati in data/stagione.js) ---- */
   var L = window.LANCERS;
   if (L) {

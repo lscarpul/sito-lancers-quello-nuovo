@@ -1,0 +1,412 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lancers Baseball Club 1982//Partite//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Lancers Baseball – Partite
+X-WR-CALDESC:Le partite della prima squadra dei Lancers Baseball Club 1982
+ : orari\, campi e risultati.
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Rome
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2026-04-12-hlp-lan-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Etruscan Fighters 4-3 Lancers (sconfitta)
+LOCATION:Castiglione della Pescaia
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Etruscan Fight
+ ers 4 – Lancers 3\nCalendario e classifica: https://lancersbaseballclub.
+ com/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260412T110000
+DTEND;TZID=Europe/Rome:20260412T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-12-hlp-lan-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Etruscan Fighters 10-8 Lancers (sconfitta)
+LOCATION:Castiglione della Pescaia
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Etruscan Fight
+ ers 10 – Lancers 8\nGara 2: inizia al termine di gara 1\, l'orario è in
+ dicativo.\nCalendario e classifica: https://lancersbaseballclub.com/squadr
+ e-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260412T140000
+DTEND;TZID=Europe/Rome:20260412T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-19-liv-lan-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Livorno 1948 16-9 Lancers (sconfitta)
+LOCATION:Livorno
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Livorno 1948 1
+ 6 – Lancers 9\nCalendario e classifica: https://lancersbaseballclub.com/
+ squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260419T110000
+DTEND;TZID=Europe/Rome:20260419T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-19-liv-lan-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Livorno 1948 7-12 Lancers (vittoria)
+LOCATION:Livorno
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Livorno 1948 7
+  – Lancers 12\nGara 2: inizia al termine di gara 1\, l'orario è indicat
+ ivo.\nCalendario e classifica: https://lancersbaseballclub.com/squadre-sen
+ ior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260419T140000
+DTEND;TZID=Europe/Rome:20260419T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-26-lan-lon-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 13-14 Longbridge Bologna (sconfitta)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 13 – Long
+ bridge Bologna 14\nCalendario e classifica: https://lancersbaseballclub.co
+ m/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260426T110000
+DTEND;TZID=Europe/Rome:20260426T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-04-26-lan-lon-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 7-12 Longbridge Bologna (sconfitta)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 7 – Longb
+ ridge Bologna 12\nGara 2: inizia al termine di gara 1\, l'orario è indica
+ tivo.\nCalendario e classifica: https://lancersbaseballclub.com/squadre-se
+ nior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260426T140000
+DTEND;TZID=Europe/Rome:20260426T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-03-col-lan-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Colorno 2-3 Lancers (vittoria)
+LOCATION:Colorno
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Colorno 2 – 
+ Lancers 3\nCalendario e classifica: https://lancersbaseballclub.com/squadr
+ e-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260503T110000
+DTEND;TZID=Europe/Rome:20260503T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-03-col-lan-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Colorno 2-4 Lancers (vittoria)
+LOCATION:Colorno
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Colorno 2 – 
+ Lancers 4\nGara 2: inizia al termine di gara 1\, l'orario è indicativo.\n
+ Calendario e classifica: https://lancersbaseballclub.com/squadre-senior/ri
+ sultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260503T140000
+DTEND;TZID=Europe/Rome:20260503T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-10-lan-bsa-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers vs Arezzo – RINVIATA
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nCalendario e classifica: ht
+ tps://lancersbaseballclub.com/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260510T110000
+DTEND;TZID=Europe/Rome:20260510T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-10-lan-bsa-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers vs Arezzo – RINVIATA
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nGara 2: inizia al termine d
+ i gara 1\, l'orario è indicativo.\nCalendario e classifica: https://lance
+ rsbaseballclub.com/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260510T140000
+DTEND;TZID=Europe/Rome:20260510T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-17-lan-pcr-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 3-1 Cali Roma (vittoria)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 3 – Cali 
+ Roma 1\nCalendario e classifica: https://lancersbaseballclub.com/squadre-s
+ enior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260517T110000
+DTEND;TZID=Europe/Rome:20260517T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-17-lan-pcr-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 3-2 Cali Roma (vittoria)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 3 – Cali 
+ Roma 2\nGara 2: inizia al termine di gara 1\, l'orario è indicativo.\nCal
+ endario e classifica: https://lancersbaseballclub.com/squadre-senior/risul
+ tati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260517T140000
+DTEND;TZID=Europe/Rome:20260517T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-24-lan-bsa-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 11-1 Arezzo (vittoria)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 11 – Arez
+ zo 1 (8 inning)\nCalendario e classifica: https://lancersbaseballclub.com/
+ squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260524T110000
+DTEND;TZID=Europe/Rome:20260524T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-24-lan-bsa-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 14-4 Arezzo (vittoria)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 14 – Arez
+ zo 4 (8 inning)\nGara 2: inizia al termine di gara 1\, l'orario è indicat
+ ivo.\nCalendario e classifica: https://lancersbaseballclub.com/squadre-sen
+ ior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260524T140000
+DTEND;TZID=Europe/Rome:20260524T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-30-pau-lan-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Padule Sesto F.no 14-6 Lancers (sconfitta)
+LOCATION:Sesto Fiorentino
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Padule Sesto F
+ .no 14 – Lancers 6\nCalendario e classifica: https://lancersbaseballclub
+ .com/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260530T150000
+DTEND;TZID=Europe/Rome:20260530T180000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-05-30-pau-lan-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Padule Sesto F.no 2-1 Lancers (sconfitta)
+LOCATION:Sesto Fiorentino
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Padule Sesto F
+ .no 2 – Lancers 1\nCalendario e classifica: https://lancersbaseballclub.
+ com/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260530T200000
+DTEND;TZID=Europe/Rome:20260530T230000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-07-lan-hlp-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 7-10 Etruscan Fighters (sconfitta)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 7 – Etrus
+ can Fighters 10\nCalendario e classifica: https://lancersbaseballclub.com/
+ squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260607T110000
+DTEND;TZID=Europe/Rome:20260607T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-07-lan-hlp-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 5-4 Etruscan Fighters (vittoria)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 5 – Etrus
+ can Fighters 4\nGara 2: inizia al termine di gara 1\, l'orario è indicati
+ vo.\nCalendario e classifica: https://lancersbaseballclub.com/squadre-seni
+ or/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260607T140000
+DTEND;TZID=Europe/Rome:20260607T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-14-lan-liv-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 19-4 Livorno 1948 (vittoria)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 19 – Livo
+ rno 1948 4 (6 inning)\nCalendario e classifica: https://lancersbaseballclu
+ b.com/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260614T110000
+DTEND;TZID=Europe/Rome:20260614T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-14-lan-liv-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 8-3 Livorno 1948 (vittoria)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 8 – Livor
+ no 1948 3\nGara 2: inizia al termine di gara 1\, l'orario è indicativo.\n
+ Calendario e classifica: https://lancersbaseballclub.com/squadre-senior/ri
+ sultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260614T140000
+DTEND;TZID=Europe/Rome:20260614T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-21-lon-lan-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Longbridge Bologna 6-3 Lancers (sconfitta)
+LOCATION:Bologna
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Longbridge Bol
+ ogna 6 – Lancers 3\nCalendario e classifica: https://lancersbaseballclub
+ .com/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260621T110000
+DTEND;TZID=Europe/Rome:20260621T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-21-lon-lan-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Longbridge Bologna 5-8 Lancers (vittoria)
+LOCATION:Bologna
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Longbridge Bol
+ ogna 5 – Lancers 8\nGara 2: inizia al termine di gara 1\, l'orario è in
+ dicativo.\nCalendario e classifica: https://lancersbaseballclub.com/squadr
+ e-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260621T140000
+DTEND;TZID=Europe/Rome:20260621T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-28-lan-col-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 3-4 Colorno (sconfitta)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 3 – Color
+ no 4\nCalendario e classifica: https://lancersbaseballclub.com/squadre-sen
+ ior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260628T110000
+DTEND;TZID=Europe/Rome:20260628T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-06-28-lan-col-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 9-0 Colorno (vittoria)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 9 – Color
+ no 0\nGara 2: inizia al termine di gara 1\, l'orario è indicativo.\nCalen
+ dario e classifica: https://lancersbaseballclub.com/squadre-senior/risulta
+ ti/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260628T140000
+DTEND;TZID=Europe/Rome:20260628T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-07-05-bsa-lan-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Arezzo 4-3 Lancers (sconfitta)
+LOCATION:Arezzo
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Arezzo 4 – L
+ ancers 3\nCalendario e classifica: https://lancersbaseballclub.com/squadre
+ -senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260705T110000
+DTEND;TZID=Europe/Rome:20260705T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-07-05-bsa-lan-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Arezzo 0-20 Lancers (vittoria)
+LOCATION:Arezzo
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Arezzo 0 – L
+ ancers 20 (5 inning)\nGara 2: inizia al termine di gara 1\, l'orario è in
+ dicativo.\nCalendario e classifica: https://lancersbaseballclub.com/squadr
+ e-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260705T140000
+DTEND;TZID=Europe/Rome:20260705T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-07-12-pcr-lan-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Cali Roma 15-17 Lancers (vittoria)
+LOCATION:Roma
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Cali Roma 15 
+ – Lancers 17\nCalendario e classifica: https://lancersbaseballclub.com/s
+ quadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260712T110000
+DTEND;TZID=Europe/Rome:20260712T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-07-12-pcr-lan-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Cali Roma 2-19 Lancers (vittoria)
+LOCATION:Roma
+DESCRIPTION:Serie B 2026 · Girone C\nIn trasferta\nFinale: Cali Roma 2 
+ – Lancers 19 (7 inning)\nGara 2: inizia al termine di gara 1\, l'orario 
+ è indicativo.\nCalendario e classifica: https://lancersbaseballclub.com/s
+ quadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260712T140000
+DTEND;TZID=Europe/Rome:20260712T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-07-26-lan-pau-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers 9-8 Padule Sesto F.no (vittoria)
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nFinale: Lancers 9 – Padul
+ e Sesto F.no 8 (10 inning)\nCalendario e classifica: https://lancersbaseba
+ llclub.com/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260726T110000
+DTEND;TZID=Europe/Rome:20260726T140000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-07-26-lan-pau-2@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers vs Padule Sesto F.no – RINVIATA
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nGara 2: inizia al termine d
+ i gara 1\, l'orario è indicativo.\nCalendario e classifica: https://lance
+ rsbaseballclub.com/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260726T140000
+DTEND;TZID=Europe/Rome:20260726T170000
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-08-02-lan-pau-1@lancersbaseballclub.com
+DTSTAMP:20261116T060000Z
+SUMMARY:⚾ Lancers vs Padule Sesto F.no – ANNULLATA
+LOCATION:Lastra a Signa
+DESCRIPTION:Serie B 2026 · Girone C\nIn casa\nCalendario e classifica: ht
+ tps://lancersbaseballclub.com/squadre-senior/risultati/
+URL:https://lancersbaseballclub.com/squadre-senior/risultati/
+DTSTART;TZID=Europe/Rome:20260802T110000
+DTEND;TZID=Europe/Rome:20260802T140000
+STATUS:CANCELLED
+END:VEVENT
+END:VCALENDAR
