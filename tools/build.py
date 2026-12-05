@@ -1859,9 +1859,9 @@ def shop_tail(root):
     return ('<button class="cart-fab" type="button" data-cart-open aria-label="Apri il carrello">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>'
             '<span class="cart-n" data-cart-count>0</span></button>'
-            '<div class="cart" data-cart hidden data-email="%s" data-whatsapp="%s" data-cats="%s" data-shop="%s"></div>'
+            '<div class="cart" data-cart hidden data-email="%s" data-cats="%s" data-shop="%s"></div>'
             '<script src="%sjs/shop.js?v=%s" defer></script>') % (
-        e(SHOP['email']), e(SHOP.get('whatsapp', '')), e('|'.join(SHOP['categorie_squadra'])), link(root, 'shop/'), root, SHOP_VER)
+        e(SHOP['email']), e('|'.join(SHOP['categorie_squadra'])), link(root, 'shop/'), root, SHOP_VER)
 
 
 def shop_card(root, x):
