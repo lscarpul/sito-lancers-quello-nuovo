@@ -767,10 +767,10 @@ ICO['play'] = '<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="1
 
 
 # ---- "Aggiungi al calendario": feed .ics delle partite della prima squadra ----
-# Il feed sta su GitHub Pages: l'attività programmata che legge la FIBS lo riscrive a ogni novità,
-# così i calendari di chi si è iscritto (iPhone, Google, Outlook) si aggiornano da soli.
+# Il feed è servito dal sito (plugin WordPress): a ogni aggiornamento FIBS ripubblicato sul sito,
+# i calendari di chi si è iscritto (iPhone, Google, Outlook) si aggiornano da soli.
 ICS_PATH = 'data/lancers-partite.ics'
-FEED = 'https://lscarpul.github.io/sito-lancers-quello-nuovo/' + ICS_PATH
+FEED = 'https://lancersbaseballclub.com/' + ICS_PATH
 SITO = 'https://lancersbaseballclub.com/'
 
 
