@@ -433,4 +433,29 @@
     });
   });
 
+  /* ---- homepage: ultimi post Instagram (dati in data/instagram.js, aggiornati da tools/aggiorna_instagram.py) ---- */
+  var IG = window.LANCERS_IG, igBox = $('[data-ig]');
+  if (igBox && IG) {
+    var e3 = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var igSrc = $('script[src*="data/instagram.js"]');
+    var igRoot = igSrc ? igSrc.src.replace(/data\/instagram\.js.*$/, '') : '';
+    var MES = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+    var igIco = '<svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM16.5 3h-9A4.5 4.5 0 0 0 3 7.5v9A4.5 4.5 0 0 0 7.5 21h9a4.5 4.5 0 0 0 4.5-4.5v-9A4.5 4.5 0 0 0 16.5 3zm2.8 13.5a2.8 2.8 0 0 1-2.8 2.8h-9a2.8 2.8 0 0 1-2.8-2.8v-9a2.8 2.8 0 0 1 2.8-2.8h9a2.8 2.8 0 0 1 2.8 2.8z"/></svg>';
+    var TIPO = { VIDEO: '<i class="ig-t" title="Video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>',
+      CAROUSEL_ALBUM: '<i class="ig-t" title="Più foto"><svg viewBox="0 0 24 24"><path d="M7 3h12a2 2 0 0 1 2 2v12h-2V5H7zM3 7h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg></i>' };
+    var posts = (IG.post || []).slice(0, 8);
+    var follow = '<a class="ig-follow" href="' + e3(IG.profilo) + '" target="_blank" rel="noopener">' + igIco + '<span><b>Seguici su Instagram</b>@' + e3(IG.account) + '</span><em>Segui →</em></a>';
+    if (!posts.length) { igBox.innerHTML = follow; igBox.classList.add('ig-empty'); }
+    else {
+      igBox.innerHTML = '<div class="ig-grid">' + posts.map(function (p) {
+        var d = (p.data || '').slice(0, 10).split('-');
+        var quando = d.length === 3 ? (+d[2]) + ' ' + MES[+d[1] - 1] + ' ' + d[0] : '';
+        var testo = (p.testo || '').replace(/\s+/g, ' ').trim();
+        return '<a class="ig-p" href="' + e3(p.link) + '" target="_blank" rel="noopener">' +
+          '<img src="' + e3(igRoot + p.img) + '" alt="' + e3(testo.slice(0, 120) || 'Post Instagram dei Lancers') + '" loading="lazy">' + (TIPO[p.tipo] || '') + (quando ? '<time class="ig-d">' + quando + '</time>' : '') +
+          '<span class="ig-c">' + (testo ? '<span>' + e3(testo.length > 140 ? testo.slice(0, 137) + '…' : testo) + '</span>' : '') + '</span></a>';
+      }).join('') + '</div>' + follow;
+    }
+  }
+
 })();

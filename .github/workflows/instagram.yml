@@ -1,0 +1,43 @@
+# Aggiorna gli ultimi post Instagram in homepage (data/instagram.js e images/instagram/).
+# Serve il secret IG_TOKEN (token dell'API di Instagram). Senza, il lavoro non fa niente.
+# Facoltativo: il secret GH_PAT (token GitHub con permesso "Secrets: write" su questo repository)
+# serve solo se Instagram cambia il token quando lo rinnova.
+name: Post Instagram
+on:
+  schedule:
+    - cron: '17 6,12,18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: instagram
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - id: ig
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          # il token si rinnova una volta a settimana (il lunedì mattina) così non scade mai
+          if [ "$(date -u +%u%H)" = "106" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 tools/aggiorna_instagram.py --rinnova
+          else
+            python3 tools/aggiorna_instagram.py
+          fi
+      - if: steps.ig.outputs.nuovo_token != '' && env.GH_PAT != ''
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" --body "${{ steps.ig.outputs.nuovo_token }}"
+      - run: |
+          git add data/instagram.js images/instagram || true
+          if git diff --cached --quiet; then echo "Nessun post nuovo."; exit 0; fi
+          git config user.name "Lancers bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Instagram: ultimi post in homepage"
+          git push
