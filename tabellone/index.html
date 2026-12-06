@@ -332,7 +332,7 @@ function mid(title,sub,dur){
 }
 function lt(tag,name,cls,dur){
   const pos=/b/.test(sb.className.replace('on',''))?' top':'';
-  fxl.innerHTML='<div class="lt '+cls+pos+'" style="--out:'+(dur-0.4)+'s"><div class="tag bn">'+tag+'</div><div class="nm2 bn">'+(cls==='us'?'<img alt="" src="'+LOGO+'">':'')+name+'</div></div>';
+  fxl.innerHTML='<div class="lt '+cls+pos+'" style="--out:'+(dur-0.4)+'s"><div class="tag bn">'+tag+'</div><div class="nm2 bn">'+(cls==='us' ? '<img alt="" src="'+LOGO+'">':'')+name+'</div></div>';
 }
 function playFx(e){
   const N=esc(e.name||''), T=esc(teamName(e.team,e.team===e.ac));
