@@ -820,6 +820,78 @@
    "taglie": [
     "Unica"
    ]
+  },
+  "pantalone-gioco": {
+   "taglie": [
+    "XXXXS",
+    "XXXS",
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+   ],
+   "colonne": [
+    "Taglia",
+    "Larghezza (cm)",
+    "Altezza (cm)"
+   ],
+   "righe": [
+    [
+     "XXXXS",
+     "29,5",
+     "78,5"
+    ],
+    [
+     "XXXS",
+     "32",
+     "87,5"
+    ],
+    [
+     "XXS",
+     "33,7",
+     "95,5"
+    ],
+    [
+     "XS",
+     "37",
+     "99"
+    ],
+    [
+     "S",
+     "38",
+     "108"
+    ],
+    [
+     "M",
+     "42",
+     "110"
+    ],
+    [
+     "L",
+     "47",
+     "112"
+    ],
+    [
+     "XL",
+     "50",
+     "116"
+    ],
+    [
+     "XXL",
+     "52,5",
+     "120"
+    ],
+    [
+     "XXXL",
+     "56",
+     "122"
+    ]
+   ],
+   "nota": "Misure del capo disteso in piano: larghezza in vita, altezza dalla vita al fondo."
   }
  },
  "prodotti": [
@@ -894,6 +966,15 @@
    "img": "p-college-jacket.jpg",
    "taglie": "college-jacket",
    "desc": "Giubbotto stile college blu con maniche bianche e la L rossa dei Lancers."
+  },
+  {
+   "id": "pantalone-gioco",
+   "nome": "Pantalone da gioco",
+   "cat": "Abbigliamento",
+   "prezzo": 40,
+   "img": "p-pantalone-gioco.jpg",
+   "taglie": "pantalone-gioco",
+   "desc": "Pantalone in materiale tecnico, con doppia tasca sul retro e rinforzo sul ginocchio."
   },
   {
    "id": "pants-officials",
@@ -1043,6 +1124,11 @@
      "calzettoni",
      20,
      80
+    ],
+    [
+     "pantalone-gioco",
+     50,
+     72
     ]
    ]
   },
@@ -1063,6 +1149,11 @@
      "bp-jacket",
      31,
      40
+    ],
+    [
+     "pantalone-gioco",
+     48,
+     62
     ]
    ]
   },
@@ -1138,6 +1229,11 @@
      "felpa-allenamento",
      52,
      38
+    ],
+    [
+     "pantalone-gioco",
+     50,
+     62
     ]
    ]
   },
